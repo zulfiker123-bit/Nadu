@@ -1,0 +1,184 @@
+<% if (!isEmbedded) { %>
+<footer class="app-footer">
+    <div class="app-footer-inner">
+        <div class="app-footer-socials" aria-label="সোশ্যাল ও লোকেশন লিংক">
+            <a href="https://www.facebook.com/naltafazilmadrasah" target="_blank" rel="noopener noreferrer" class="footer-icon-link is-facebook" aria-label="ফেসবুক পেজ" title="ফেসবুক পেজ">
+                <%- iconSvg('facebook', 'app-svg-icon', 19) %>
+            </a>
+            <a href="https://youtube.com/@naltamadrasah" target="_blank" rel="noopener noreferrer" class="footer-icon-link is-youtube" aria-label="ইউটিউব চ্যানেল" title="ইউটিউব চ্যানেল">
+                <%- iconSvg('youtube', 'app-svg-icon', 19) %>
+            </a>
+            <a href="https://maps.google.com/maps?q=%E0%A6%A8%E0%A6%B2%E0%A6%A4%E0%A6%BE%20%E0%A6%86%E0%A6%B9%E0%A6%9B%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%81%E0%A6%B2%20%E0%A6%89%E0%A6%B2%E0%A7%81%E0%A6%AE%20%E0%A6%AB%E0%A6%BE%E0%A6%9C%E0%A6%BF%E0%A6%B2%20%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A6%BE" target="_blank" rel="noopener noreferrer" class="footer-icon-link is-location" aria-label="মাদ্রাসার লোকেশন (গুগল ম্যাপ)" title="মাদ্রাসার লোকেশন (গুগল ম্যাপ)">
+                <%- iconSvg('map-pin', 'app-svg-icon', 19) %>
+            </a>
+            <button type="button" onclick="openHotlineModal()" class="footer-icon-link is-hotline" aria-label="জরুরি হটলাইন" title="জরুরি হটলাইন">
+                <%- iconSvg('phone-wave', 'app-svg-icon', 19) %>
+            </button>
+        </div>
+        <p class="app-footer-title">নলতা আহছানিয়া দারুল উলুম ফাজিল (ডিগ্রী) মাদ্রাসা</p>
+        <p class="app-footer-meta">নলতা শরীফ, কালিগঞ্জ, সাতক্ষীরা · EIIN: ১১৮৭৭৮ · © ২০২৬ সর্বস্বত্ব সংরক্ষিত</p>
+    </div>
+</footer>
+
+<nav class="mobile-bottom-nav" aria-label="মোবাইল নেভিগেশন">
+    <a href="/index.php" class="mobile-tab" data-nav-match="/">
+        <%- iconSvg('home', 'app-svg-icon', 20) %>
+        <span>হোম</span>
+    </a>
+    <a href="/notices.php" class="mobile-tab" data-nav-match="/notices">
+        <span class="mobile-tab-ico-wrap">
+            <%- iconSvg('bell', 'app-svg-icon', 20) %>
+            <span class="mobile-count-badge" data-notice-badge="num" hidden></span>
+        </span>
+        <span>নোটিশ</span>
+    </a>
+    <a href="/student.php" class="mobile-tab" data-nav-match="/student">
+        <%- iconSvg('grad-cap', 'app-svg-icon', 20) %>
+        <span>শিক্ষার্থী</span>
+    </a>
+    <button type="button" class="mobile-tab" onclick="openAppDrawer()">
+        <%- iconSvg('grid-menu', 'app-svg-icon', 20) %>
+        <span>মেনু</span>
+    </button>
+</nav>
+
+<div id="appDrawerBackdrop" class="app-drawer-backdrop" onclick="closeAppDrawer()" aria-hidden="true"></div>
+<aside id="appDrawerSheet" class="app-drawer-sheet" aria-label="সব সেবা ও মেনু" role="dialog" aria-modal="true" hidden>
+    <div class="app-drawer-handle"></div>
+    <div class="app-drawer-header">
+        <div>
+            <h3>সব সেবা ও মডিউল</h3>
+            <p>নলতা আহছানিয়া দারুল উলুম ফাজিল মাদ্রাসা</p>
+        </div>
+        <button type="button" class="app-drawer-close" onclick="closeAppDrawer()" aria-label="মেনু বন্ধ করুন">
+            <%- iconSvg('close', 'app-svg-icon', 18) %>
+        </button>
+    </div>
+    <div class="app-drawer-body">
+        <div class="app-drawer-group">
+            <h4>একাডেমিক ও শিক্ষার্থী সেবা</h4>
+            <div class="app-drawer-grid">
+                <a href="/admission.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-teal"><%- iconSvg('user-plus', 'app-svg-icon', 17) %></span><span>অনলাইন ভর্তি</span></a>
+                <a href="/id-card.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-emerald"><%- iconSvg('id-badge', 'app-svg-icon', 17) %></span><span>শিক্ষার্থী আইডি কার্ড</span></a>
+                <a href="/routine.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-cyan"><%- iconSvg('clock', 'app-svg-icon', 17) %></span><span>ক্লাস ও পরীক্ষার রুটিন</span></a>
+                <a href="/syllabus.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-violet"><%- iconSvg('book-open', 'app-svg-icon', 17) %></span><span>সিলেবাস</span></a>
+                <a href="/calendar.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-rose"><%- iconSvg('calendar', 'app-svg-icon', 17) %></span><span>শিক্ষাপঞ্জি ২০২৬</span></a>
+                <a href="/holidays.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-orange"><%- iconSvg('calendar-off', 'app-svg-icon', 17) %></span><span>ছুটির তালিকা</span></a>
+                <a href="/fees.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-amber"><%- iconSvg('wallet', 'app-svg-icon', 17) %></span><span>ফি পরিশোধ</span></a>
+                <a href="/registration.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-indigo"><%- iconSvg('clipboard-check', 'app-svg-icon', 17) %></span><span>রেজিস্ট্রেশন</span></a>
+            </div>
+        </div>
+        <div class="app-drawer-group">
+            <h4>প্রতিষ্ঠান ও প্রশাসন</h4>
+            <div class="app-drawer-grid">
+                <a href="/about.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-indigo"><%- iconSvg('building', 'app-svg-icon', 17) %></span><span>আমাদের সম্পর্কে</span></a>
+                <a href="/teacher-list.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-emerald"><%- iconSvg('chalkboard', 'app-svg-icon', 17) %></span><span>শিক্ষক-কর্মচারী</span></a>
+                <a href="/governingbody.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-blue"><%- iconSvg('users', 'app-svg-icon', 17) %></span><span>গভর্নিং বডি</span></a>
+                <a href="/morehistory.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-amber"><%- iconSvg('landmark', 'app-svg-icon', 17) %></span><span>প্রতিষ্ঠানের ইতিহাস</span></a>
+                <a href="/presidentspeech.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-cyan"><%- iconSvg('tie-user', 'app-svg-icon', 17) %></span><span>সভাপতির বাণী</span></a>
+                <a href="/principalspeech.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-violet"><%- iconSvg('mic', 'app-svg-icon', 17) %></span><span>অধ্যক্ষের বাণী</span></a>
+                <a href="/contact.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-rose"><%- iconSvg('phone-wave', 'app-svg-icon', 17) %></span><span>যোগাযোগ</span></a>
+                <a href="/teacher-portal.php" class="app-drawer-item"><span class="app-drawer-item-ico tone-teal"><%- iconSvg('tie-user', 'app-svg-icon', 17) %></span><span>শিক্ষক পোর্টাল</span></a>
+                <a href="/dashboard.php" class="app-drawer-item" data-admin-login-trigger><span class="app-drawer-item-ico tone-slate"><%- iconSvg('shield-user', 'app-svg-icon', 17) %></span><span>অ্যাডমিন প্যানেল</span></a>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<div id="hotlineModalBackdrop" class="hotline-modal-backdrop" onclick="closeHotlineModal()" hidden>
+    <div class="hotline-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="hotlineModalTitle" onclick="event.stopPropagation()">
+        <div class="hotline-modal-head">
+            <h3 id="hotlineModalTitle"><%- iconSvg('phone-wave', 'app-svg-icon', 18) %> জাতীয় জরুরি হটলাইন</h3>
+            <button type="button" class="app-drawer-close" onclick="closeHotlineModal()" aria-label="হটলাইন বন্ধ করুন">
+                <%- iconSvg('close', 'app-svg-icon', 18) %>
+            </button>
+        </div>
+        <div class="hotline-modal-body">
+            <div class="hotline-quick-grid">
+                <a href="tel:999" class="hotline-chip"><strong>৯৯৯</strong><span>জাতীয় জরুরি সেবা</span></a>
+                <a href="tel:333" class="hotline-chip"><strong>৩৩৩</strong><span>সরকারি তথ্য ও সেবা</span></a>
+                <a href="tel:109" class="hotline-chip"><strong>১০৯</strong><span>নারী ও শিশু নির্যাতন</span></a>
+                <a href="tel:102" class="hotline-chip"><strong>১০২</strong><span>ফায়ার সার্ভিস</span></a>
+                <a href="tel:106" class="hotline-chip"><strong>১০৬</strong><span>দুদক হটলাইন</span></a>
+                <a href="tel:1098" class="hotline-chip"><strong>১০৯৮</strong><span>শিশু সহায়তা</span></a>
+                <a href="tel:1090" class="hotline-chip"><strong>১০৯০</strong><span>দুর্যোগের আগাম বার্তা</span></a>
+                <a href="tel:16122" class="hotline-chip"><strong>১৬১২২</strong><span>ভূমি সেবা</span></a>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="adminLoginModalBackdrop" class="admin-login-backdrop" data-is-admin="<%= (typeof isAdmin !== 'undefined' && isAdmin) ? '1' : '0' %>" onclick="closeAdminLoginModal()" hidden>
+    <div class="admin-login-dialog" role="dialog" aria-modal="true" aria-labelledby="adminLoginModalTitle" onclick="event.stopPropagation()">
+        <div class="admin-login-head">
+            <button type="button" class="admin-login-close" onclick="closeAdminLoginModal()" aria-label="পপআপ বন্ধ করুন">
+                <%- iconSvg('close', 'app-svg-icon', 18) %>
+            </button>
+            <img src="/logo.png" alt="মাদ্রাসার লোগো" class="admin-login-logo" referrerpolicy="no-referrer">
+            <h3 id="adminLoginModalTitle">অ্যাডমিন প্যানেল ও ড্যাশবোর্ড</h3>
+            <p>নলতা আহছানিয়া দারুল উলুম ফাজিল (ডিগ্রী) মাদ্রাসা</p>
+        </div>
+
+        <div class="admin-login-body">
+            <div id="adminLoginError" class="admin-login-alert" role="alert" hidden>
+                <%- iconSvg('alert-circle', 'app-svg-icon', 18) %>
+                <span id="adminLoginErrorText"></span>
+            </div>
+
+            <form id="adminLoginModalForm" method="POST" action="/admin-login" autocomplete="off">
+                <input type="hidden" id="adminLoginNextUrl" name="next" value="/dashboard.php">
+                <div class="admin-login-field">
+                    <label for="popupAdminPassword">অ্যাডমিন পাসওয়ার্ড</label>
+                    <div class="admin-pw-wrap">
+                        <input
+                            type="password"
+                            id="popupAdminPassword"
+                            name="password"
+                            class="admin-pw-input"
+                            placeholder="পাসওয়ার্ড লিখুন"
+                            required
+                        >
+                        <button type="button" id="popupPwToggleBtn" class="admin-pw-toggle" onclick="togglePopupAdminPassword()" aria-label="পাসওয়ার্ড দেখুন বা লুকান">
+                            <span id="popupPwEyeOpen"><%- iconSvg('eye', 'app-svg-icon', 18) %></span>
+                            <span id="popupPwEyeClosed" hidden><%- iconSvg('eye-off', 'app-svg-icon', 18) %></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-login-actions">
+                    <button type="submit" id="adminLoginSubmitBtn" class="admin-login-submit">
+                        <%- iconSvg('lock', 'app-svg-icon', 18) %>
+                        <span id="adminLoginSubmitLabel">প্রবেশ করুন</span>
+                    </button>
+                    <button type="button" class="admin-login-back" onclick="closeAdminLoginModal()">
+                        <%- iconSvg('chevron-left', 'app-svg-icon', 17) %>
+                        <span>পিছনে যান</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openHotlineModal() {
+        var el = document.getElementById('hotlineModalBackdrop');
+        if (!el) return;
+        el.hidden = false;
+        document.body.style.overflow = 'hidden';
+    }
+    function closeHotlineModal() {
+        var el = document.getElementById('hotlineModalBackdrop');
+        if (!el) return;
+        el.hidden = true;
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeHotlineModal();
+    });
+</script>
+<% } %>
+
+<script src="/script.js?v=15"></script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>

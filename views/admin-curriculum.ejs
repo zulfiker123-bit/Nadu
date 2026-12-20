@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শ্রেণি, বিষয় ও পূর্ণমান ব্যবস্থাপনা</title>
+    <link rel="icon" href="/pwa-192x192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#15803d">
+    <link rel="stylesheet" href="/fonts.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Kalpurush', sans-serif; background: #f6f8f7; color: #0f172a; padding: 18px; }
+        .wrap { max-width: 1220px; margin: 0 auto; }
+        .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; background: #e8efe9; border: 1px solid rgba(15,23,42,0.1); border-radius: 14px; padding: 6px; margin-bottom: 16px; box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(15, 23, 42, 0.05); }
+        .sub-tab { flex: 1 1 180px; min-height: 42px; border: 1px solid rgba(15, 23, 42, 0.07); border-radius: 10px; background: linear-gradient(180deg, #ffffff 0%, #f4f7f5 100%); color: #334155; font-family: inherit; font-size: 0.94rem; font-weight: 600; cursor: pointer; box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 rgba(15, 23, 42, 0.08); transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, color 0.14s ease; }
+        .sub-tab:hover { transform: translateY(-1px); color: #14532d; }
+        .sub-tab.active { background: linear-gradient(180deg, #1ea34d 0%, #15803d 100%); color: #fff; border-color: #146c34; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 3px 0 #0e5427, 0 6px 14px -3px rgba(21, 128, 61, 0.32); }
+        .grid { display: grid; grid-template-columns: 380px 1fr; gap: 18px; align-items: start; }
+        .card { background: #fff; border: 1px solid rgba(15,23,42,0.08); border-radius: 14px; padding: 20px; }
+        .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(15,23,42,0.08); }
+        .card-head h2 { font-size: 1.05rem; font-weight: 700; color: #14532d; }
+        .field { margin-bottom: 12px; }
+        .field label { display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 4px; }
+        .field input[type="text"], .field input[type="number"], .field select { width: 100%; padding: 9px 11px; border: 1px solid rgba(15,23,42,0.14); border-radius: 9px; background: #f8faf9; font-family: inherit; font-size: 0.91rem; outline: none; }
+        .field input:focus, .field select:focus { border-color: #15803d; background: #fff; }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .check-line { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 600; color: #334155; cursor: pointer; margin-bottom: 8px; }
+        .check-line input { width: 16px; height: 16px; accent-color: #15803d; cursor: pointer; }
+        .class-assign-box { border: 1px solid rgba(15,23,42,0.1); border-radius: 10px; background: #f8faf9; padding: 10px; max-height: 230px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+        .class-assign-row { display: grid; grid-template-columns: 1fr 86px; gap: 8px; align-items: center; font-size: 0.84rem; background: #fff; border: 1px solid rgba(15,23,42,0.06); border-radius: 8px; padding: 5px 8px; }
+        .class-assign-row label { display: flex; align-items: center; gap: 7px; cursor: pointer; font-weight: 600; color: #1e293b; margin: 0; }
+        .class-assign-row input[type="number"] { padding: 4px 6px; font-size: 0.82rem; border-radius: 6px; border: 1px solid rgba(15,23,42,0.15); width: 100%; }
+        .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+        .btn-save { flex: 1; min-height: 42px; border: 1px solid #146c34; border-radius: 11px; background: linear-gradient(180deg, #1ea34d 0%, #15803d 100%); color: #fff; font-family: inherit; font-size: 0.94rem; font-weight: 700; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 3px 0 #0e5427; }
+        .btn-save:hover { filter: brightness(1.04); }
+        .btn-reset { padding: 0 14px; min-height: 42px; border: 1px solid rgba(15,23,42,0.16); border-radius: 11px; background: #fff; color: #334155; font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+        th { background: #f8faf9; color: #14532d; text-align: left; padding: 10px; border-bottom: 1px solid rgba(15,23,42,0.09); white-space: nowrap; }
+        td { padding: 9px 10px; border-bottom: 1px solid rgba(15,23,42,0.06); vertical-align: middle; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; background: #dcfce7; color: #166534; }
+        .badge-warn { background: #fef3c7; color: #92400e; }
+        .badge-off { background: #f1f5f9; color: #64748b; }
+        .act-group { display: inline-flex; gap: 6px; }
+        .btn-edit { padding: 4px 10px; border-radius: 7px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-family: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+        .btn-del { padding: 4px 10px; border-radius: 7px; background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; font-family: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+        .status-msg { padding: 8px 12px; border-radius: 8px; background: #dcfce7; color: #166534; font-weight: 600; font-size: 0.86rem; margin-bottom: 12px; display: none; }
+        .status-msg.err { background: #fee2e2; color: #991b1b; }
+        .search-box { padding: 7px 11px; border: 1px solid rgba(15,23,42,0.14); border-radius: 9px; font-family: inherit; font-size: 0.88rem; min-width: 200px; background: #f8faf9; }
+        @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="sub-tabs" role="tablist">
+            <button type="button" class="sub-tab" id="tabBtnSubjects" onclick="switchTab('subjects')">বিষয় ও পূর্ণমান ব্যবস্থাপনা</button>
+            <button type="button" class="sub-tab" id="tabBtnClasses" onclick="switchTab('classes')">শ্রেণি ব্যবস্থাপনা</button>
+        </div>
+
+        <div id="statusMsg" class="status-msg"></div>
+
+        <!-- SUBJECTS PANEL -->
+        <div id="panelSubjects" class="grid">
+            <div class="card">
+                <div class="card-head">
+                    <h2 id="subFormTitle">নতুন বিষয় যুক্ত করুন</h2>
+                </div>
+                <form id="subjectForm">
+                    <input type="hidden" id="subId">
+                    <div class="field">
+                        <label for="subName">বিষয়ের নাম *</label>
+                        <input type="text" id="subName" required placeholder="যেমন: কুরআন মাজিদ ও তাজবিদ">
+                    </div>
+                    <div class="row-2">
+                        <div class="field">
+                            <label for="subCode">বিষয় কোড</label>
+                            <input type="text" id="subCode" placeholder="যেমন: ১০১">
+                        </div>
+                        <div class="field">
+                            <label for="subOrder">ক্রম</label>
+                            <input type="number" id="subOrder" min="1" placeholder="১">
+                        </div>
+                    </div>
+                    <div class="row-2">
+                        <div class="field">
+                            <label for="subFullMarks">সাধারণ পূর্ণমান *</label>
+                            <input type="number" id="subFullMarks" min="5" max="500" value="100" required>
+                        </div>
+                        <div class="field">
+                            <label for="subPassMarks">পাশ নম্বর</label>
+                            <input type="number" id="subPassMarks" min="1" max="500" value="33">
+                        </div>
+                    </div>
+                    <label class="check-line">
+                        <input type="checkbox" id="subIsOptional"> ৪র্থ / ঐচ্ছিক বিষয়
+                    </label>
+                    <label class="check-line">
+                        <input type="checkbox" id="subActive" checked> সক্রিয় রাখুন
+                    </label>
+                    <div class="field" style="margin-top:8px;">
+                        <label>কোন শ্রেণির জন্য প্রযোজ্য (সবগুলো ফাঁকা রাখলে সব শ্রেণিতে দেখাবে) ও শ্রেণি-ভিত্তিক পূর্ণমান:</label>
+                        <div id="subClassAssignBox" class="class-assign-box"></div>
+                    </div>
+                    <div class="btn-row">
+                        <button type="submit" class="btn-save">বিষয় সংরক্ষণ করুন</button>
+                        <button type="button" class="btn-reset" onclick="resetSubjectForm()">রিসেট</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h2>বিষয় তালিকা (<span id="subCount">০</span>)</h2>
+                    <input type="search" id="subSearch" class="search-box" placeholder="বিষয়ের নাম বা কোড খুঁজুন..." oninput="renderSubjectsTable()">
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ক্রম</th>
+                                <th>বিষয়ের নাম</th>
+                                <th>কোড</th>
+                                <th>পূর্ণমান</th>
+                                <th>শ্রেণি ও ধরন</th>
+                                <th style="text-align:right;">অ্যাকশন</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subjectsTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- CLASSES PANEL -->
+        <div id="panelClasses" class="grid" hidden>
+            <div class="card">
+                <div class="card-head">
+                    <h2 id="clsFormTitle">নতুন শ্রেণি যুক্ত করুন</h2>
+                </div>
+                <form id="classForm">
+                    <input type="hidden" id="clsOriginalId">
+                    <div class="field">
+                        <label for="clsName">শ্রেণির নাম *</label>
+                        <input type="text" id="clsName" required placeholder="যেমন: ষষ্ঠ">
+                    </div>
+                    <div class="row-2">
+                        <div class="field">
+                            <label for="clsId">শ্রেণি কোড / ID</label>
+                            <input type="text" id="clsId" placeholder="যেমন: 6 বা fazil_1">
+                        </div>
+                        <div class="field">
+                            <label for="clsOrder">ক্রম</label>
+                            <input type="number" id="clsOrder" min="1" placeholder="১">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="clsGid">Google Sheet GID (ঐচ্ছিক)</label>
+                        <input type="text" id="clsGid" placeholder="যেমন: 909549955">
+                    </div>
+                    <label class="check-line">
+                        <input type="checkbox" id="clsActive" checked> শ্রেণি সক্রিয় রাখুন
+                    </label>
+                    <div class="btn-row">
+                        <button type="submit" class="btn-save">শ্রেণি সংরক্ষণ করুন</button>
+                        <button type="button" class="btn-reset" onclick="resetClassForm()">রিসেট</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h2>শ্রেণি তালিকা (<span id="clsCount">০</span>)</h2>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ক্রম</th>
+                                <th>শ্রেণির নাম</th>
+                                <th>কোড (ID)</th>
+                                <th>অবস্থা</th>
+                                <th style="text-align:right;">অ্যাকশন</th>
+                            </tr>
+                        </thead>
+                        <tbody id="classesTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let academicClasses = <%- JSON.stringify(typeof academicClasses !== 'undefined' ? academicClasses : []).replace(/</g, '\\u003c') %>;
+        let academicSubjects = <%- JSON.stringify(typeof academicSubjects !== 'undefined' ? academicSubjects : []).replace(/</g, '\\u003c') %>;
+        let activeTab = '<%= typeof initialTab !== "undefined" && initialTab === "classes" ? "classes" : "subjects" %>';
+
+        function bnNum(v) {
+            const d = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+            return String(v ?? '').replace(/[0-9]/g, ch => d[Number(ch)]);
+        }
+
+        function esc(s) {
+            return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+        }
+
+        function showStatus(msg, isErr = false) {
+            const el = document.getElementById('statusMsg');
+            el.textContent = msg;
+            el.className = isErr ? 'status-msg err' : 'status-msg';
+            el.style.display = 'block';
+            clearTimeout(window.__curTimer);
+            window.__curTimer = setTimeout(() => { el.style.display = 'none'; }, 3500);
+        }
+
+        function switchTab(tab) {
+            activeTab = tab === 'classes' ? 'classes' : 'subjects';
+            document.getElementById('tabBtnSubjects').classList.toggle('active', activeTab === 'subjects');
+            document.getElementById('tabBtnClasses').classList.toggle('active', activeTab === 'classes');
+            document.getElementById('panelSubjects').hidden = activeTab !== 'subjects';
+            document.getElementById('panelClasses').hidden = activeTab !== 'classes';
+        }
+
+        function renderClassAssignCheckboxes(selectedIds = [], classFullMarks = {}) {
+            const box = document.getElementById('subClassAssignBox');
+            const selSet = new Set((selectedIds || []).map(String));
+            const sorted = [...academicClasses].sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+            if (!sorted.length) {
+                box.innerHTML = '<div style="font-size:0.84rem; color:#64748b;">আগে শ্রেণি যোগ করুন।</div>';
+                return;
+            }
+            box.innerHTML = sorted.map(c => {
+                const cid = String(c.id);
+                const checked = selSet.has(cid) ? 'checked' : '';
+                const fm = classFullMarks && classFullMarks[cid] ? classFullMarks[cid] : '';
+                return `
+                    <div class="class-assign-row">
+                        <label>
+                            <input type="checkbox" class="sub-cls-chk" value="${esc(cid)}" ${checked}>
+                            <span>${esc(c.name)}</span>
+                        </label>
+                        <input type="number" class="sub-cls-fm" data-cid="${esc(cid)}" min="5" max="500" value="${esc(fm)}" placeholder="পূর্ণমান">
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSubjectsTable() {
+            const q = String(document.getElementById('subSearch')?.value || '').trim().toLowerCase();
+            const clsNameById = Object.fromEntries(academicClasses.map(c => [String(c.id), c.name]));
+            const list = [...academicSubjects]
+                .sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999))
+                .filter(s => !q || String(s.name || '').toLowerCase().includes(q) || String(s.code || '').toLowerCase().includes(q));
+            document.getElementById('subCount').textContent = bnNum(list.length);
+            const tbody = document.getElementById('subjectsTbody');
+            if (!list.length) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:18px; color:#64748b;">কোনো বিষয় পাওয়া যায়নি।</td></tr>';
+                return;
+            }
+            tbody.innerHTML = list.map((s, idx) => {
+                const cids = Array.isArray(s.classIds) ? s.classIds : [];
+                const clsLabel = cids.length
+                    ? cids.map(cid => clsNameById[String(cid)] || cid).join(', ')
+                    : 'সকল শ্রেণি';
+                return `
+                    <tr>
+                        <td>${bnNum(s.order || idx + 1)}</td>
+                        <td style="font-weight:700;">${esc(s.name)}</td>
+                        <td>${esc(s.code || '—')}</td>
+                        <td>${bnNum(s.fullMarks || 100)} <span style="font-size:0.78rem; color:#64748b;">(পাশ: ${bnNum(s.passMarks || 33)})</span></td>
+                        <td>
+                            <div style="font-size:0.82rem; color:#334155;">${esc(clsLabel)}</div>
+                            <div style="margin-top:3px; display:flex; gap:4px; flex-wrap:wrap;">
+                                ${s.isOptional ? '<span class="badge badge-warn">৪র্থ বিষয়</span>' : ''}
+                                ${s.active === false ? '<span class="badge badge-off">নিষ্ক্রিয়</span>' : '<span class="badge">সক্রিয়</span>'}
+                            </div>
+                        </td>
+                        <td style="text-align:right; white-space:nowrap;">
+                            <div class="act-group">
+                                <button type="button" class="btn-edit" onclick="editSubject('${esc(s.id)}')">এডিট</button>
+                                <button type="button" class="btn-del" onclick="deleteSubject('${esc(s.id)}')">মুছুন</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderClassesTable() {
+            const list = [...academicClasses].sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+            document.getElementById('clsCount').textContent = bnNum(list.length);
+            const tbody = document.getElementById('classesTbody');
+            if (!list.length) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:18px; color:#64748b;">কোনো শ্রেণি পাওয়া যায়নি।</td></tr>';
+                return;
+            }
+            tbody.innerHTML = list.map((c, idx) => `
+                <tr>
+                    <td>${bnNum(c.order || idx + 1)}</td>
+                    <td style="font-weight:700;">${esc(c.name)}</td>
+                    <td><code>${esc(c.id)}</code></td>
+                    <td>${c.active === false ? '<span class="badge badge-off">নিষ্ক্রিয়</span>' : '<span class="badge">সক্রিয়</span>'}</td>
+                    <td style="text-align:right; white-space:nowrap;">
+                        <div class="act-group">
+                            <button type="button" class="btn-edit" onclick="editClass('${esc(c.id)}')">এডিট</button>
+                            <button type="button" class="btn-del" onclick="deleteClass('${esc(c.id)}')">মুছুন</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function editSubject(id) {
+            const s = academicSubjects.find(x => String(x.id) === String(id));
+            if (!s) return;
+            document.getElementById('subId').value = s.id;
+            document.getElementById('subName').value = s.name || '';
+            document.getElementById('subCode').value = s.code || '';
+            document.getElementById('subOrder').value = s.order || '';
+            document.getElementById('subFullMarks').value = s.fullMarks || 100;
+            document.getElementById('subPassMarks').value = s.passMarks || 33;
+            document.getElementById('subIsOptional').checked = Boolean(s.isOptional);
+            document.getElementById('subActive').checked = s.active !== false;
+            document.getElementById('subFormTitle').textContent = 'বিষয় সম্পাদনা করুন';
+            renderClassAssignCheckboxes(s.classIds || [], s.classFullMarks || {});
+        }
+
+        function resetSubjectForm() {
+            document.getElementById('subjectForm').reset();
+            document.getElementById('subId').value = '';
+            document.getElementById('subFullMarks').value = 100;
+            document.getElementById('subPassMarks').value = 33;
+            document.getElementById('subActive').checked = true;
+            document.getElementById('subFormTitle').textContent = 'নতুন বিষয় যুক্ত করুন';
+            renderClassAssignCheckboxes([], {});
+        }
+
+        function editClass(id) {
+            const c = academicClasses.find(x => String(x.id) === String(id));
+            if (!c) return;
+            document.getElementById('clsOriginalId').value = c.id;
+            document.getElementById('clsId').value = c.id;
+            document.getElementById('clsName').value = c.name || '';
+            document.getElementById('clsOrder').value = c.order || '';
+            document.getElementById('clsGid').value = c.gid || '';
+            document.getElementById('clsActive').checked = c.active !== false;
+            document.getElementById('clsFormTitle').textContent = 'শ্রেণি সম্পাদনা করুন';
+        }
+
+        function resetClassForm() {
+            document.getElementById('classForm').reset();
+            document.getElementById('clsOriginalId').value = '';
+            document.getElementById('clsActive').checked = true;
+            document.getElementById('clsFormTitle').textContent = 'নতুন শ্রেণি যুক্ত করুন';
+        }
+
+        document.getElementById('subjectForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const classIds = [...document.querySelectorAll('.sub-cls-chk:checked')].map(el => el.value);
+            const classFullMarks = {};
+            document.querySelectorAll('.sub-cls-fm').forEach(el => {
+                const v = Number(el.value);
+                if (v >= 5 && v <= 500) classFullMarks[el.getAttribute('data-cid')] = v;
+            });
+            const payload = {
+                id: document.getElementById('subId').value || undefined,
+                name: document.getElementById('subName').value.trim(),
+                code: document.getElementById('subCode').value.trim(),
+                order: document.getElementById('subOrder').value || undefined,
+                fullMarks: document.getElementById('subFullMarks').value,
+                passMarks: document.getElementById('subPassMarks').value,
+                isOptional: document.getElementById('subIsOptional').checked,
+                active: document.getElementById('subActive').checked,
+                classIds,
+                classFullMarks,
+            };
+            try {
+                const res = await fetch('/api/admin/curriculum/subjects', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'সংরক্ষণ ব্যর্থ হয়েছে');
+                academicSubjects = data.academicSubjects || academicSubjects;
+                resetSubjectForm();
+                renderSubjectsTable();
+                showStatus(data.message || 'বিষয় সংরক্ষিত হয়েছে।');
+            } catch (err) {
+                showStatus(err.message, true);
+            }
+        });
+
+        async function deleteSubject(id) {
+            try {
+                const res = await fetch('/api/admin/curriculum/subjects/' + encodeURIComponent(id), { method: 'DELETE' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'মুছে ফেলা ব্যর্থ হয়েছে');
+                academicSubjects = data.academicSubjects || [];
+                renderSubjectsTable();
+                showStatus('বিষয় মুছে ফেলা হয়েছে।');
+            } catch (err) {
+                showStatus(err.message, true);
+            }
+        }
+
+        document.getElementById('classForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const payload = {
+                originalId: document.getElementById('clsOriginalId').value || undefined,
+                id: document.getElementById('clsId').value.trim(),
+                name: document.getElementById('clsName').value.trim(),
+                order: document.getElementById('clsOrder').value || undefined,
+                gid: document.getElementById('clsGid').value.trim(),
+                active: document.getElementById('clsActive').checked,
+            };
+            try {
+                const res = await fetch('/api/admin/curriculum/classes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'সংরক্ষণ ব্যর্থ হয়েছে');
+                academicClasses = data.academicClasses || academicClasses;
+                resetClassForm();
+                renderClassesTable();
+                renderClassAssignCheckboxes([], {});
+                renderSubjectsTable();
+                showStatus(data.message || 'শ্রেণি সংরক্ষিত হয়েছে।');
+            } catch (err) {
+                showStatus(err.message, true);
+            }
+        });
+
+        async function deleteClass(id) {
+            try {
+                const res = await fetch('/api/admin/curriculum/classes/' + encodeURIComponent(id), { method: 'DELETE' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'মুছে ফেলা ব্যর্থ হয়েছে');
+                academicClasses = data.academicClasses || [];
+                renderClassesTable();
+                renderClassAssignCheckboxes([], {});
+                renderSubjectsTable();
+                showStatus('শ্রেণি মুছে ফেলা হয়েছে।');
+            } catch (err) {
+                showStatus(err.message, true);
+            }
+        }
+
+        switchTab(activeTab);
+        renderClassAssignCheckboxes([], {});
+        renderSubjectsTable();
+        renderClassesTable();
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<%- include('partials/header') %>
+
+<div class="app-shell-container" style="margin-bottom: 24px;">
+    <section class="app-hub-section">
+        <div class="app-hub-header">
+            <div>
+                <h1 class="app-section-title">শিক্ষার্থী কর্ণার</h1>
+                <p class="app-section-subtitle">ভর্তি, রুটিন, সিলেবাস এবং শিক্ষার্থীর সকল সেবা</p>
+            </div>
+        </div>
+
+        <div class="app-tile-grid">
+            <a href="/admission.php" class="app-tile">
+                <span class="app-tile-icon tone-teal"><%- iconSvg('user-plus', 'app-svg-icon', 26) %></span>
+                <span class="app-tile-label">ভর্তি ফরম</span>
+            </a>
+            <a href="/registration.php" class="app-tile">
+                <span class="app-tile-icon tone-indigo"><%- iconSvg('clipboard-check', 'app-svg-icon', 26) %></span>
+                <span class="app-tile-label">রেজিস্ট্রেশন</span>
+            </a>
+            <a href="/id-card.php" class="app-tile">
+                <span class="app-tile-icon tone-emerald"><%- iconSvg('id-badge', 'app-svg-icon', 26) %></span>
+                <span class="app-tile-label">শিক্ষার্থী আইডি কার্ড</span>
+            </a>
+            <a href="/student-info.php" class="app-tile">
+                <span class="app-tile-icon tone-sky"><%- iconSvg('bar-chart', 'app-svg-icon', 26) %></span>
+                <span class="app-tile-label">শিক্ষার্থী সংখ্যা</span>
+            </a>
+            <a href="/fees.php" class="app-tile">
+                <span class="app-tile-icon tone-orange"><%- iconSvg('wallet', 'app-svg-icon', 26) %></span>
+                <span class="app-tile-label">ফি পরিশোধ</span>
+            </a>
+            <a href="/syllabus.php" class="app-tile">
+                <span class="app-tile-icon tone-violet"><%- iconSvg('book-open', 'app-svg-icon', 26) %></span>
+                <span class="app-tile-label">সিলেবাস</span>
+            </a>
+            <a href="/routine.php" class="app-tile">
+                <span class="app-tile-icon tone-emerald"><%- iconSvg('clock', 'app-svg-icon', 26) %></span>
+                <span class="app-tile-label">ক্লাস ও পরীক্ষার রুটিন</span>
+            </a>
+            <a href="/holidays.php" class="app-tile">
+                <span class="app-tile-icon tone-rose"><%- iconSvg('calendar-off', 'app-svg-icon', 26) %></span>
+                <span class="app-tile-label">ছুটির তালিকা</span>
+            </a>
+            <a href="/calendar.php" class="app-tile">
+                <span class="app-tile-icon tone-blue"><%- iconSvg('calendar', 'app-svg-icon', 26) %></span>
+                <span class="app-tile-label">একাডেমিক ক্যালেন্ডার</span>
+            </a>
+        </div>
+    </section>
+</div>
+
+<%- include('partials/footer') %>
