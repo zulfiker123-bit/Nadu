@@ -291,12 +291,31 @@
             background: linear-gradient(180deg, #ffffff 0%, #ebf7ef 100%);
         }
 
+        .side-home-btn .side-nav-ico {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 2px 4px rgba(15, 23, 42, 0.16);
+        }
+
         .side-home-btn.active {
             background: linear-gradient(180deg, #1ea34d 0%, #15803d 100%);
             color: #ffffff;
             border-color: #146c34;
             font-weight: 700;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 3px 0 #0e5427, 0 6px 12px -3px rgba(21, 128, 61, 0.32);
+        }
+
+        .side-home-btn.active .side-nav-ico {
+            border-color: rgba(255, 255, 255, 0.65);
+            box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.22);
         }
 
         .side-group {
@@ -341,16 +360,21 @@
             transition: transform 0.13s cubic-bezier(0.16, 1, 0.3, 1), background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
         }
 
-        .side-nav-btn i,
-        .side-nav-btn .app-svg-icon {
-            width: 17px;
-            height: 17px;
-            text-align: center;
-            color: var(--text-muted);
+        .side-nav-btn .side-nav-ico {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             flex-shrink: 0;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 2px 4px rgba(15, 23, 42, 0.16);
         }
 
-        .side-nav-btn span {
+        .side-nav-btn span.side-nav-lbl {
             overflow: hidden;
             text-overflow: ellipsis;
         }
@@ -370,9 +394,9 @@
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 3px 0 #0e5427, 0 5px 10px -2px rgba(21, 128, 61, 0.3);
         }
 
-        .side-nav-btn.active i,
-        .side-nav-btn.active .app-svg-icon {
-            color: #ffffff;
+        .side-nav-btn.active .side-nav-ico {
+            border-color: rgba(255, 255, 255, 0.65);
+            box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.22);
         }
 
         .adm-backdrop {
@@ -406,7 +430,7 @@
 
         .stats-strip {
             display: grid;
-            grid-template-columns: repeat(6, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 10px;
             margin-bottom: 22px;
         }
@@ -507,6 +531,49 @@
             border-color: var(--brand);
         }
 
+        .dash-cat-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .dash-cat-btn {
+            min-height: 38px;
+            padding: 0 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+            transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+        }
+
+        .dash-cat-btn:hover {
+            transform: translateY(-1px);
+            border-color: rgba(21, 128, 61, 0.38);
+            color: var(--brand-dark);
+        }
+
+        .dash-cat-btn.active {
+            background: var(--brand);
+            border-color: var(--brand-dark);
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .dash-cat-count {
+            font-size: 0.78rem;
+            opacity: 0.8;
+            font-variant-numeric: tabular-nums;
+        }
+
         .cat-section {
             margin-bottom: 24px;
         }
@@ -533,6 +600,13 @@
         .cat-section-title i {
             color: var(--brand);
             font-size: 0.94rem;
+        }
+
+        .cat-section-count {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
         }
 
         .dash-grid {
@@ -575,8 +649,8 @@
 
         .dash-btn-icon {
             position: relative;
-            width: 48px;
-            height: 48px;
+            width: 52px;
+            height: 52px;
             border-radius: 15px;
             display: inline-flex;
             align-items: center;
@@ -584,8 +658,8 @@
             font-size: 1.08rem;
             flex-shrink: 0;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.36);
-            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.45), inset 0 -2.5px 0 rgba(0, 0, 0, 0.2), 0 4px 0 rgba(15, 23, 42, 0.14), 0 8px 14px -4px rgba(15, 23, 42, 0.24);
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.48), inset 0 -2.5px 0 rgba(0, 0, 0, 0.22), 0 4px 0 rgba(15, 23, 42, 0.14), 0 8px 14px -4px rgba(15, 23, 42, 0.24);
             transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -597,12 +671,20 @@
             pointer-events: none;
         }
 
+        .app-3d-icon {
+            position: relative;
+            z-index: 1;
+            display: block;
+            flex-shrink: 0;
+        }
+
         .ic-green { background: linear-gradient(145deg, #22c55e 0%, #15803d 58%, #14532d 100%); color: #ffffff; }
         .ic-blue { background: linear-gradient(145deg, #3b82f6 0%, #1d4ed8 58%, #1e3a8a 100%); color: #ffffff; }
         .ic-amber { background: linear-gradient(145deg, #f59e0b 0%, #d97706 58%, #92400e 100%); color: #ffffff; }
         .ic-slate { background: linear-gradient(145deg, #64748b 0%, #334155 58%, #1e293b 100%); color: #ffffff; }
         .ic-teal { background: linear-gradient(145deg, #14b8a6 0%, #0f766e 58%, #115e59 100%); color: #ffffff; }
         .ic-indigo { background: linear-gradient(145deg, #6366f1 0%, #4338ca 58%, #312e81 100%); color: #ffffff; }
+        .ic-rose { background: linear-gradient(145deg, #fb7185 0%, #e11d48 58%, #9f1239 100%); color: #ffffff; }
 
         .dash-btn-text {
             min-width: 0;
@@ -700,7 +782,7 @@
                 display: block;
             }
             .stats-strip {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
@@ -814,7 +896,7 @@
             </div>
 
             <button type="button" id="sideHomeBtn" class="side-home-btn <%= currentMod ? '' : 'active' %>">
-                <%- iconSvg('grid-menu', 'app-svg-icon', 17) %>
+                <span class="side-nav-ico ic-green"><%- icon3dSvg('grid-menu', 'app-3d-icon', 16) %></span>
                 <span>ড্যাশবোর্ড (সব ফিচার)</span>
             </button>
 
@@ -833,8 +915,8 @@
                             data-open-feature="<%= mod.id %>"
                             title="<%= mod.label %>"
                         >
-                            <%- iconSvg(mod.icon, 'app-svg-icon', 17) %>
-                            <span><%= mod.label %></span>
+                            <span class="side-nav-ico <%= mod.tone %>"><%- icon3dSvg(mod.icon, 'app-3d-icon', 16) %></span>
+                            <span class="side-nav-lbl"><%= mod.label %></span>
                         </button>
                     <% }); %>
                 </div>
@@ -855,8 +937,7 @@
 
                     <div class="dash-toolbar">
                         <div class="dash-heading-group">
-                            <h1>একীভূত অ্যাডমিন ও পরিচালনা কেন্দ্র</h1>
-                            <p>বাম পাশের মেনু বা নিচের যেকোনো ফিচার বাটনে ক্লিক করে সরাসরি কাজ শুরু করুন</p>
+                            <h1>অ্যাডমিন ড্যাশবোর্ড</h1>
                         </div>
                         <div class="dash-search-box">
                             <%- iconSvg('search', 'app-svg-icon', 16) %>
@@ -870,6 +951,27 @@
                         </div>
                     </div>
 
+                    <%
+                        const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+                        const toBnCount = (n) => String(n).replace(/[0-9]/g, (d) => bnDigits[Number(d)]);
+                    %>
+                    <div class="dash-cat-bar" role="tablist" aria-label="ক্যাটাগরি ফিল্টার">
+                        <button type="button" class="dash-cat-btn active" data-filter-cat="all" role="tab" aria-selected="true">
+                            <%- iconSvg('grid-menu', 'app-svg-icon', 15) %>
+                            <span>সব ক্যাটাগরি</span>
+                            <span class="dash-cat-count">· <%= toBnCount(modules.length) %></span>
+                        </button>
+                        <% categoryGroups.forEach(function(cat) {
+                            const count = modules.filter(function(m) { return m.category === cat.id; }).length;
+                        %>
+                            <button type="button" class="dash-cat-btn" data-filter-cat="<%= cat.id %>" role="tab" aria-selected="false">
+                                <%- iconSvg(cat.icon, 'app-svg-icon', 15) %>
+                                <span><%= cat.label %></span>
+                                <span class="dash-cat-count">· <%= toBnCount(count) %></span>
+                            </button>
+                        <% }); %>
+                    </div>
+
                     <div id="categorySectionsWrap">
                         <% categoryGroups.forEach(function(cat) {
                             const catModules = modules.filter(function(m) { return m.category === cat.id; });
@@ -880,6 +982,7 @@
                                         <%- iconSvg(cat.icon, 'app-svg-icon', 18) %>
                                         <span><%= cat.label %></span>
                                     </h2>
+                                    <span class="cat-section-count"><%= toBnCount(catModules.length) %>টি ফিচার</span>
                                 </div>
                                 <div class="dash-grid" role="list" aria-label="<%= cat.label %> ফিচার বাটন">
                                     <% catModules.forEach(function(mod) { %>
@@ -891,7 +994,7 @@
                                             role="listitem"
                                         >
                                             <span class="dash-btn-icon <%= mod.tone %>">
-                                                <%- iconSvg(mod.icon, 'app-svg-icon', 24) %>
+                                                <%- icon3dSvg(mod.icon, 'app-3d-icon', 30) %>
                                             </span>
                                             <span class="dash-btn-text">
                                                 <span class="dash-btn-title"><%= mod.label %></span>
@@ -1024,17 +1127,32 @@
                 }
             }
 
+            var activeCategoryFilter = 'all';
+            var catFilterBtns = document.querySelectorAll('.dash-cat-btn[data-filter-cat]');
+
+            function setCategoryFilter(catId) {
+                activeCategoryFilter = catId || 'all';
+                catFilterBtns.forEach(function (b) {
+                    var isAct = b.getAttribute('data-filter-cat') === activeCategoryFilter;
+                    b.classList.toggle('active', isAct);
+                    b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+                });
+                filterDashboardButtons();
+            }
+
             function filterDashboardButtons() {
                 var q = (searchInput.value || '').trim().toLowerCase();
                 var sections = document.querySelectorAll('.cat-section[data-cat-section]');
                 var anyVisible = false;
 
                 sections.forEach(function (sec) {
+                    var secCat = sec.getAttribute('data-cat-section') || '';
+                    var catAllowed = activeCategoryFilter === 'all' || secCat === activeCategoryFilter;
                     var btns = sec.querySelectorAll('.dash-btn[data-open-feature]');
                     var secHasMatch = false;
                     btns.forEach(function (btn) {
                         var kw = btn.getAttribute('data-keywords') || '';
-                        var match = !q || kw.indexOf(q) !== -1;
+                        var match = catAllowed && (!q || kw.indexOf(q) !== -1);
                         btn.classList.toggle('is-hidden', !match);
                         if (match) {
                             secHasMatch = true;
@@ -1046,6 +1164,12 @@
 
                 emptyStateEl.classList.toggle('is-hidden', anyVisible);
             }
+
+            catFilterBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    setCategoryFilter(btn.getAttribute('data-filter-cat'));
+                });
+            });
 
             document.querySelectorAll('[data-open-feature]').forEach(function (btn) {
                 btn.addEventListener('click', function () {
@@ -1091,7 +1215,7 @@
             if (resetSearchBtn) {
                 resetSearchBtn.addEventListener('click', function () {
                     searchInput.value = '';
-                    filterDashboardButtons();
+                    setCategoryFilter('all');
                     searchInput.focus();
                 });
             }
@@ -1112,6 +1236,14 @@
             if (!currentFeatureId && initTabId && initTabId !== 'all' && firstFeatureByTab[initTabId]) {
                 openFeature(firstFeatureByTab[initTabId], false);
             }
+
+            window.addEventListener('message', function (ev) {
+                if (ev.origin === window.location.origin && ev.data && ev.data.type === 'NADUFM_CURRICULUM_UPDATED') {
+                    if (window.NadufmOffline && typeof window.NadufmOffline.syncFromServer === 'function') {
+                        window.NadufmOffline.syncFromServer(true);
+                    }
+                }
+            });
         })();
     </script>
     <script src="/offline-sync.js"></script>

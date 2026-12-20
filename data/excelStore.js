@@ -13,7 +13,7 @@ import {
   shouldAutoCombinePapers,
   pickOptionalSubjectIndex,
 } from './seed.js';
-import { getEffectiveClassMap, getSubjectsForClass } from './portalStore.js';
+import { getAcademicSubjectsForClass, resolveCurriculumSubjectMatch } from './portalStore.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -50,8 +50,40 @@ function createDefaultStore() {
       updatedAt: null,
     },
     results: {
-      activeExamId: '',
-      exams: {},
+      activeExamId: 'exam_class_6',
+      exams: {
+        exam_class_6: {
+          id: 'exam_class_6',
+          title: 'বার্ষিক পরীক্ষা - ষষ্ঠ শ্রেণি',
+          classId: '6',
+          className: 'ষষ্ঠ',
+          examName: 'বার্ষিক পরীক্ষা',
+          year: '২০২৬',
+          passPercent: 33,
+          maxPromoteFail: 0,
+          promotionLabel: 'বিশেষ বিবেচনায় প্রমোটেড',
+          columns: [
+            { key: 'roll', label: 'রোল', isSubject: false, fullMarks: 0 },
+            { key: 'name', label: 'শিক্ষার্থীর নাম', isSubject: false, fullMarks: 0 },
+            { key: 'father', label: 'পিতার নাম', isSubject: false, fullMarks: 0 },
+            { key: 'sub_quran', label: 'কুরআন মাজিদ (100)', isSubject: true, fullMarks: 100 },
+            { key: 'sub_arabic', label: 'আরবি (100)', isSubject: true, fullMarks: 100 },
+            { key: 'sub_bangla', label: 'বাংলা (100)', isSubject: true, fullMarks: 100 },
+            { key: 'sub_english', label: 'ইংরেজি (100)', isSubject: true, fullMarks: 100 },
+            { key: 'sub_math', label: 'গণিত (100)', isSubject: true, fullMarks: 100 },
+          ],
+          mapping: {
+            roll: 'roll',
+            name: 'name',
+            father: 'father',
+            id: '',
+            group: '',
+            optionalSubject: '',
+          },
+          rows: [],
+          updatedAt: null,
+        },
+      },
     },
     documents: {
       title: 'সকল ডকুমেন্টস ডেটা শিট',
@@ -632,111 +664,49 @@ export function detectResultColumns(columns) {
     );
     const fullMarks = isInfo ? 0 : extractFullMarksFromLabel(rawLabel);
     const isOptional = !isInfo && /\(\s*(?:4th|৪র্থ|ঐচ্ছিক|optional|opt|অতিরিক্ত|extra)\s*\)/i.test(rawLabel);
+    const existingPassMarks = Number(col.passMarks) > 0 ? Number(col.passMarks) : 0;
     return {
       key: col.key,
       label: col.label,
       isSubject: !isInfo,
       fullMarks: fullMarks > 0 ? fullMarks : 100,
+      passMarks: isInfo ? 0 : existingPassMarks,
       isOptional,
     };
   });
 }
 
-export function cleanSubjectTitle(label) {
-  return String(label || '').replace(/\s*\([^)]*\)/g, '').replace(/\+/g, '').trim();
-}
-
-export function syncExamWithCurriculum(exam, portalStore) {
-  if (!exam || typeof exam !== 'object') return exam;
-  if (!portalStore || typeof portalStore !== 'object') return exam;
-
-  const activeClassMap = getEffectiveClassMap(portalStore);
-  const classId = String(exam.classId || '').trim();
-  const resolvedClassName = (classId && activeClassMap[classId]?.name)
-    ? activeClassMap[classId].name
-    : String(exam.className || '').trim();
-
-  const cfgSubs = getSubjectsForClass(portalStore, classId, resolvedClassName);
-  const allAcademicSubs = Array.isArray(portalStore.academicSubjects) ? portalStore.academicSubjects : [];
-  const allSubById = new Map(allAcademicSubs.map((s) => [String(s.id || ''), s]));
-  const allSubByNorm = new Map(
-    allAcademicSubs.map((s) => [cleanSubjectTitle(s.name).toLowerCase(), s])
-  );
-
-  const cfgById = new Map(cfgSubs.map((s) => [String(s.id || ''), s]));
-  const cfgByNorm = new Map(
-    cfgSubs.map((s) => [cleanSubjectTitle(s.name).toLowerCase(), s])
-  );
-
-  const origCols = Array.isArray(exam.columns) ? exam.columns : [];
-  const nonSubjectCols = origCols.filter((c) => c && !c.isSubject);
-  const origSubjectCols = origCols.filter((c) => c && c.isSubject);
-  const rows = Array.isArray(exam.rows) ? exam.rows : [];
-
-  const seenCfgIds = new Set();
-  const syncedSubjectCols = [];
-
-  for (const col of origSubjectCols) {
-    const colSubId = String(col.subjectId || '').trim();
-    const colNorm = cleanSubjectTitle(col.label).toLowerCase();
-
-    const matchedCfg = (colSubId && cfgById.get(colSubId)) || cfgByNorm.get(colNorm) || null;
-    if (matchedCfg) {
-      seenCfgIds.add(String(matchedCfg.id));
-      const fm = Number(matchedCfg.fullMarks) >= 5 ? Number(matchedCfg.fullMarks) : (Number(col.fullMarks) || 100);
-      const pm = Number(matchedCfg.passMarks) >= 1 ? Number(matchedCfg.passMarks) : Math.ceil((fm * 33) / 100);
-      const isOpt = Boolean(matchedCfg.isOptional);
-      syncedSubjectCols.push({
-        ...col,
-        subjectId: matchedCfg.id,
-        label: `${matchedCfg.name} (${fm})${isOpt ? ' (4th)' : ''}`,
-        isSubject: true,
-        fullMarks: fm,
-        passMarks: pm,
-        isOptional: isOpt,
-      });
-      continue;
-    }
-
-    const knownDisabledSub = (colSubId && allSubById.get(colSubId)) || allSubByNorm.get(colNorm) || null;
-    const hasMarksInRows = rows.some((r) => r && String(r[col.key] ?? '').trim() !== '');
-    if (knownDisabledSub && !hasMarksInRows) {
-      continue;
-    }
-
-    syncedSubjectCols.push(col);
-  }
-
-  const existingKeys = new Set([...nonSubjectCols, ...syncedSubjectCols].map((c) => c.key));
-  for (const sub of cfgSubs) {
-    if (seenCfgIds.has(String(sub.id))) continue;
-    const normSlug = cleanSubjectTitle(sub.name)
-      .replace(/[^\p{L}\p{M}\p{N}]+/gu, '_')
-      .replace(/^_+|_+$/g, '') || sub.id;
-    let key = `sub_${normSlug}`;
-    if (existingKeys.has(key)) {
-      key = `sub_${normSlug}_${sub.id}`;
-    }
-    existingKeys.add(key);
-    const fm = Number(sub.fullMarks) >= 5 ? Number(sub.fullMarks) : 100;
-    const pm = Number(sub.passMarks) >= 1 ? Number(sub.passMarks) : Math.ceil((fm * 33) / 100);
-    const isOpt = Boolean(sub.isOptional);
-    syncedSubjectCols.push({
+export function buildResultColumnsFromCurriculum(portal, classId = '') {
+  const baseCols = [
+    { key: 'roll', label: 'রোল', isSubject: false, fullMarks: 0, passMarks: 0, isOptional: false },
+    { key: 'name', label: 'শিক্ষার্থীর নাম', isSubject: false, fullMarks: 0, passMarks: 0, isOptional: false },
+    { key: 'father', label: 'পিতার নাম', isSubject: false, fullMarks: 0, passMarks: 0, isOptional: false },
+    { key: 'group', label: 'বিভাগ', isSubject: false, fullMarks: 0, passMarks: 0, isOptional: false },
+  ];
+  const subjects = getAcademicSubjectsForClass(portal, classId, { activeOnly: true });
+  const usedKeys = new Set(baseCols.map((c) => c.key));
+  const subCols = subjects.map((sub, idx) => {
+    let key = String(sub.id || `sub_${idx + 1}`).replace(/[^a-zA-Z0-9_]/g, '_') || `sub_${idx + 1}`;
+    while (usedKeys.has(key)) key = `${key}_${idx + 1}`;
+    usedKeys.add(key);
+    const fm = Number(sub.resolvedFullMarks || sub.fullMarks) || 100;
+    const pm = Number(sub.resolvedPassMarks || sub.passMarks) || Math.ceil((fm * 33) / 100);
+    const optTag = sub.isOptional ? ' (ঐচ্ছিক)' : '';
+    return {
       key,
-      subjectId: sub.id,
-      label: `${sub.name} (${fm})${isOpt ? ' (4th)' : ''}`,
+      label: `${sub.name} (${fm})${optTag}`,
       isSubject: true,
       fullMarks: fm,
       passMarks: pm,
-      isOptional: isOpt,
-    });
-  }
+      isOptional: Boolean(sub.isOptional),
+      curriculumId: sub.id,
+    };
+  });
+  return [...baseCols, ...subCols];
+}
 
-  return {
-    ...exam,
-    className: resolvedClassName,
-    columns: [...nonSubjectCols, ...syncedSubjectCols],
-  };
+export function cleanSubjectTitle(label) {
+  return String(label || '').replace(/\s*\([^)]*\)/g, '').replace(/\+/g, '').trim();
 }
 
 const SCIENCE_SUBJECT_RE = /পদার্থ|রসায়ন|রসায়ন|জীব\s*বিজ্ঞান|জীববিজ্ঞান|উচ্চতর\s*গণিত|physics|chemistry|biology|higher\s*math/i;
@@ -822,7 +792,7 @@ export function buildCombinedSubjectUnits(subjectCols, boardType = '') {
   return units;
 }
 
-function evaluateSinglePaperValue(rawVal, fm, passPercent) {
+function evaluateSinglePaperValue(rawVal, fm, passPercent, customPassMarks = 0) {
   const upper = rawVal.toUpperCase();
   const isAbsent = upper === 'A' || upper === 'ABS' || upper === 'ABSENT' || rawVal === 'অনুপস্থিত';
   let mark = 0;
@@ -833,14 +803,37 @@ function evaluateSinglePaperValue(rawVal, fm, passPercent) {
   } else {
     const parsed = parseFloat(bnToEnNumber(rawVal));
     mark = Number.isNaN(parsed) ? 0 : parsed;
-    if (Math.round(mark * 10000) < Math.round(fm * passPercent * 100)) {
+    if (Number(customPassMarks) > 0) {
+      if (Math.round(mark * 10000) < Math.round(Number(customPassMarks) * 10000)) {
+        isFail = true;
+      }
+    } else if (Math.round(mark * 10000) < Math.round(fm * passPercent * 100)) {
       isFail = true;
     }
   }
   return { isAbsent, mark, isFail };
 }
 
-export function computeResultSheet(exam) {
+function getColumnEffectivePassMarks(subCol, exam, portalOrSubjects, fm) {
+  const colPm = Number(subCol?.passMarks);
+  if (Number.isFinite(colPm) && colPm > 0) {
+    return colPm;
+  }
+  if (portalOrSubjects) {
+    const portalLike = Array.isArray(portalOrSubjects)
+      ? { academicSubjects: portalOrSubjects }
+      : portalOrSubjects;
+    const match = resolveCurriculumSubjectMatch(portalLike, exam?.classId || '', subCol?.label || '');
+    if (match && Number(match.resolvedPassMarks) > 0) {
+      if (!Number(subCol?.fullMarks) || Number(subCol.fullMarks) === Number(match.resolvedFullMarks)) {
+        return Number(match.resolvedPassMarks);
+      }
+    }
+  }
+  return 0;
+}
+
+export function computeResultSheet(exam, portalOrSubjects = null) {
   const passPercent = Number(exam.passPercent) > 0 ? Number(exam.passPercent) : 33;
   const maxPromoteFail = Number(exam.maxPromoteFail) || 0;
   const promotionLabel = String(exam.promotionLabel || 'বিশেষ বিবেচনায় প্রমোটেড');
@@ -886,10 +879,11 @@ export function computeResultSheet(exam) {
 
     const pushSingleSubject = (subCol, subName, rawVal, isOptTag) => {
       const fm = Number(subCol.fullMarks) > 0 ? Number(subCol.fullMarks) : 100;
+      const customPm = getColumnEffectivePassMarks(subCol, exam, portalOrSubjects, fm);
       if (SCIENCE_SUBJECT_RE.test(String(subCol.label || ''))) {
         hasScienceSubject = true;
       }
-      const { isAbsent, mark, isFail } = evaluateSinglePaperValue(rawVal, fm, passPercent);
+      const { isAbsent, mark, isFail } = evaluateSinglePaperValue(rawVal, fm, passPercent, customPm);
       if (isAbsent) absentSubjects++;
       const [lg, gp] = getGradeInfo(mark, fm, isFail);
       totalObtained += mark;
@@ -900,6 +894,7 @@ export function computeResultSheet(exam) {
         keys: [subCol.key],
         name: subName,
         fullMarks: fm,
+        passMarks: customPm > 0 ? customPm : Math.ceil((fm * passPercent) / 100),
         rawVal,
         obtained: isAbsent ? 'Abs' : convertToBengali(mark),
         numericMark: Math.round(mark * 100) / 100,
@@ -934,19 +929,24 @@ export function computeResultSheet(exam) {
 
         const f1 = Number(unit.first.fullMarks) > 0 ? Number(unit.first.fullMarks) : 100;
         const f2 = Number(unit.second.fullMarks) > 0 ? Number(unit.second.fullMarks) : 100;
+        const pm1 = getColumnEffectivePassMarks(unit.first, exam, portalOrSubjects, f1);
+        const pm2 = getColumnEffectivePassMarks(unit.second, exam, portalOrSubjects, f2);
         if (SCIENCE_SUBJECT_RE.test(`${unit.first.label} ${unit.second.label}`)) {
           hasScienceSubject = true;
         }
 
-        const p1 = evaluateSinglePaperValue(v1, f1, passPercent);
-        const p2 = evaluateSinglePaperValue(v2, f2, passPercent);
+        const p1 = evaluateSinglePaperValue(v1, f1, passPercent, pm1);
+        const p2 = evaluateSinglePaperValue(v2, f2, passPercent, pm2);
         const combinedAbsent = p1.isAbsent && p2.isAbsent;
         if (combinedAbsent) absentSubjects++;
 
         const sumMark = Math.round((p1.mark + p2.mark) * 100) / 100;
         const sumFm = f1 + f2;
         const avgMark = Math.round((sumMark / 2) * 100) / 100;
-        const combinedTotalFail = Math.round(sumMark * 10000) < Math.round(sumFm * passPercent * 100);
+        const combinedPassSum = (pm1 > 0 && pm2 > 0) ? (pm1 + pm2) : 0;
+        const combinedTotalFail = combinedPassSum > 0
+          ? Math.round(sumMark * 10000) < Math.round(combinedPassSum * 10000)
+          : Math.round(sumMark * 10000) < Math.round(sumFm * passPercent * 100);
         const isFail = p1.isFail || p2.isFail || combinedTotalFail;
 
         const [lg, gp] = getGradeInfo(sumMark, sumFm, isFail);
@@ -964,6 +964,7 @@ export function computeResultSheet(exam) {
           keys: [unit.first.key, unit.second.key],
           name: unit.combinedName,
           fullMarks: sumFm,
+          passMarks: combinedPassSum > 0 ? combinedPassSum : Math.ceil((sumFm * passPercent) / 100),
           rawVal: `${v1} + ${v2}`,
           obtained: obtainedDisplay,
           paperBreakdown: `${disp1} + ${disp2}`,

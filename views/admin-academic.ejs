@@ -25,6 +25,9 @@
         .field label { display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 4px; }
         .field input, .field select, .field textarea { width: 100%; padding: 9px 11px; border: 1px solid rgba(15,23,42,0.14); border-radius: 9px; background: #f8faf9; font-family: inherit; font-size: 0.91rem; outline: none; }
         .field input:focus, .field select:focus, .field textarea:focus { border-color: #15803d; background: #fff; }
+        .sub-chip-box { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border: 1px solid rgba(15,23,42,0.12); border-radius: 9px; background: #f8faf9; margin-bottom: 6px; max-height: 150px; overflow-y: auto; }
+        .sub-chip-btn { border: 1px solid rgba(15,23,42,0.14); background: #fff; color: #334155; border-radius: 7px; padding: 4px 9px; font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+        .sub-chip-btn.active { background: #15803d; color: #fff; border-color: #14532d; }
         .btn-save { width: 100%; min-height: 44px; border: 1px solid #146c34; border-radius: 11px; background: linear-gradient(180deg, #1ea34d 0%, #15803d 100%); color: #fff; font-family: inherit; font-size: 0.94rem; font-weight: 700; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 3.5px 0 #0e5427, 0 6px 14px -3px rgba(21,128,61,0.3); transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.14s ease, filter 0.14s ease; }
         .btn-save:hover { transform: translateY(-1px); filter: brightness(1.04); }
         .btn-save:active { transform: translateY(2px); box-shadow: 0 1px 0 #0e5427; }
@@ -59,7 +62,7 @@
             </div>
 
             <div class="card">
-                <h2 id="tableTitle">তালিকা (সরাসরি ওয়েবসাইটে প্রকাশিত)</h2>
+                <h2 id="tableTitle">তালিকা</h2>
                 <div class="table-wrap">
                     <table id="dataTable"></table>
                 </div>
@@ -69,16 +72,16 @@
 
     <script src="/offline-sync.js"></script>
     <script>
-        let portalData = <%- JSON.stringify(academicData || {}) %>;
-        const curriculumClassMap = <%- JSON.stringify(typeof classMap !== 'undefined' ? classMap : {}).replace(/</g, '\\u003c') %>;
-        const curriculumSubjects = <%- JSON.stringify(typeof academicSubjects !== 'undefined' ? academicSubjects : []).replace(/</g, '\\u003c') %>;
+        let portalData = <%- JSON.stringify(academicData || {}).replace(/</g, '\\u003c') %>;
+        let academicClasses = <%- JSON.stringify(academicClasses || []).replace(/</g, '\\u003c') %>;
+        let academicSubjects = <%- JSON.stringify(academicSubjects || []).replace(/</g, '\\u003c') %>;
         let activeSection = 'routines';
 
         const schema = {
             routines: {
                 title: 'ক্লাস রুটিন',
                 fields: [
-                    { key: 'className', label: 'শ্রেণি', type: 'classSelect', required: true },
+                    { key: 'className', label: 'শ্রেণি / বিভাগ', type: 'classSelect', required: true },
                     { key: 'day', label: 'বার', placeholder: 'যেমন: রবিবার - বৃহস্পতিবার', required: true },
                     { key: 'time', label: 'সময়', placeholder: 'যেমন: ১০:০০ - ১০:৪৫', required: true },
                     { key: 'subject', label: 'বিষয়', type: 'subjectSelect', required: true },
@@ -97,9 +100,9 @@
             syllabus: {
                 title: 'একাডেমিক সিলেবাস',
                 fields: [
-                    { key: 'className', label: 'শ্রেণি', type: 'classSelect', required: true },
+                    { key: 'className', label: 'শ্রেণি / বিভাগ', type: 'classSelect', required: true },
                     { key: 'examTerm', label: 'পরীক্ষা', placeholder: 'যেমন: বার্ষিক পরীক্ষা ২০২৬', required: true },
-                    { key: 'subject', label: 'বিষয়', type: 'subjectSelect', required: true },
+                    { key: 'subject', label: 'বিষয়সমূহ', type: 'subjectMulti', required: true },
                     { key: 'topics', label: 'পাঠ্যসূচি বিবরণ', type: 'textarea', placeholder: 'অধ্যায় বা সিলেবাস লিখুন' },
                     { key: 'note', label: 'মন্তব্য', placeholder: 'ঐচ্ছিক নির্দেশনা' },
                 ],
@@ -113,7 +116,7 @@
             fees: {
                 title: 'বেতন ও ফি কাঠামো',
                 fields: [
-                    { key: 'className', label: 'শ্রেণি', type: 'classSelect', required: true },
+                    { key: 'className', label: 'শ্রেণি / বিভাগ', type: 'classSelect', required: true },
                     { key: 'feeTitle', label: 'ফি-এর খাত', placeholder: 'যেমন: মাসিক টিউশন ফি', required: true },
                     { key: 'amount', label: 'পরিমাণ (টাকা)', placeholder: 'যেমন: ৪০০', required: true },
                     { key: 'period', label: 'সময়কাল', placeholder: 'মাসিক / বার্ষিক' },
@@ -129,7 +132,7 @@
             registrations: {
                 title: 'বোর্ড রেজিস্ট্রেশন',
                 fields: [
-                    { key: 'className', label: 'শ্রেণি', type: 'classSelect', required: true },
+                    { key: 'className', label: 'শ্রেণি / বর্ষ', type: 'classSelect', required: true },
                     { key: 'examYear', label: 'সেশন / সাল', placeholder: 'যেমন: ২০২৬-২০২৭', required: true },
                     { key: 'deadline', label: 'শেষ সময়', placeholder: 'তারিখ বা চলমান' },
                     { key: 'feeAmount', label: 'ফি পরিমাণ', placeholder: 'বোর্ড নির্ধারিত ফি' },
@@ -145,7 +148,7 @@
             studentStats: {
                 title: 'ছাত্র-ছাত্রী সংখ্যা',
                 fields: [
-                    { key: 'className', label: 'শ্রেণি', type: 'classSelect', required: true },
+                    { key: 'className', label: 'শ্রেণি / বিভাগ', type: 'classSelect', required: true },
                     { key: 'boys', label: 'ছাত্র সংখ্যা', type: 'number', placeholder: '0', required: true },
                     { key: 'girls', label: 'ছাত্রী সংখ্যা', type: 'number', placeholder: '0', required: true },
                 ],
@@ -159,6 +162,69 @@
 
         function esc(s) {
             return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+        }
+
+        function getActiveClassesSorted() {
+            return (academicClasses || [])
+                .filter(c => c && c.active !== false)
+                .slice()
+                .sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+        }
+
+        function getSubjectsForClassName(className) {
+            const cls = getActiveClassesSorted().find(c => String(c.name) === String(className));
+            const cid = cls ? String(cls.id) : '';
+            return (academicSubjects || [])
+                .filter(s => {
+                    if (!s || s.active === false) return false;
+                    const cids = Array.isArray(s.classIds) ? s.classIds.map(String) : [];
+                    if (!cid) return cids.length === 0;
+                    return cids.length === 0 || cids.includes(cid);
+                })
+                .slice()
+                .sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+        }
+
+        function syncAcademicSubjectOptions() {
+            const clsSel = document.getElementById('acadClassSelect');
+            const selectedClsName = clsSel ? clsSel.value : '';
+            const subs = getSubjectsForClassName(selectedClsName);
+
+            const subSel = document.getElementById('acadSubjectSelect');
+            if (subSel) {
+                const prev = subSel.value;
+                subSel.innerHTML = subs.length
+                    ? '<option value="">-- বিষয় নির্বাচন করুন --</option>' + subs.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('')
+                    : '<option value="">-- এই শ্রেণিতে কোনো সক্রিয় বিষয় নেই --</option>';
+                if (prev && subs.some(s => s.name === prev)) subSel.value = prev;
+            }
+
+            const chipBox = document.getElementById('acadSubjectChipBox');
+            const multiInp = document.getElementById('acadSubjectMultiInput');
+            if (chipBox && multiInp) {
+                const allowedSet = new Set(subs.map(s => s.name));
+                const curList = String(multiInp.value || '').split(',').map(x => x.trim()).filter(x => allowedSet.has(x));
+                multiInp.value = curList.join(', ');
+                chipBox.innerHTML = subs.length
+                    ? subs.map(s => `<button type="button" class="sub-chip-btn ${curList.includes(s.name) ? 'active' : ''}" data-sub-chip="${esc(s.name)}" onclick="toggleSyllabusSubjectChip(this)">${esc(s.name)}</button>`).join('')
+                    : '<span style="font-size:0.82rem; color:#64748b;">আগে শ্রেণি নির্বাচন করুন বা বিষয় যোগ করুন</span>';
+            }
+        }
+
+        function toggleSyllabusSubjectChip(btn) {
+            const name = btn.getAttribute('data-sub-chip');
+            const inp = document.getElementById('acadSubjectMultiInput');
+            if (!name || !inp) return;
+            const cur = String(inp.value || '').split(',').map(x => x.trim()).filter(Boolean);
+            const idx = cur.indexOf(name);
+            if (idx >= 0) {
+                cur.splice(idx, 1);
+                btn.classList.remove('active');
+            } else {
+                cur.push(name);
+                btn.classList.add('active');
+            }
+            inp.value = cur.join(', ');
         }
 
         function showStatus(msg) {
@@ -175,45 +241,23 @@
             renderTable();
         }
 
-        function getSubjectsForClassName(clsName) {
-            const entries = Object.entries(curriculumClassMap || {});
-            const found = entries.find(([, c]) => c && String(c.name || '').trim() === String(clsName || '').trim());
-            const cid = found ? found[0] : '';
-            return (curriculumSubjects || []).filter(s => {
-                if (!s || s.active === false) return false;
-                const cids = Array.isArray(s.classIds) ? s.classIds : [];
-                return !cid || cids.length === 0 || cids.indexOf(cid) !== -1;
-            });
-        }
-
-        function syncAcademicSubjectOptions() {
-            const form = document.getElementById('academicForm');
-            if (!form) return;
-            const clsSel = form.querySelector('select[name="className"]');
-            const subSel = form.querySelector('select[name="subject"]');
-            if (!subSel) return;
-            const clsName = clsSel ? clsSel.value : '';
-            const prevSub = subSel.value;
-            const subs = getSubjectsForClassName(clsName);
-            subSel.innerHTML = '<option value="">-- বিষয় নির্বাচন করুন --</option>'
-                + subs.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
-            if (prevSub && subs.some(s => s.name === prevSub)) {
-                subSel.value = prevSub;
-            }
-        }
-
         function renderForm() {
             const cfg = schema[activeSection];
             document.getElementById('formTitle').textContent = cfg.title + ' — নতুন এন্ট্রি';
             const form = document.getElementById('academicForm');
-            const classNames = Object.values(curriculumClassMap || {}).map(c => c && c.name).filter(Boolean);
+            const activeCls = getActiveClassesSorted();
             form.innerHTML = cfg.fields.map(f => {
                 if (f.type === 'classSelect') {
-                    const opts = classNames.map(cn => `<option value="${esc(cn)}">${esc(cn)}</option>`).join('');
-                    return `<div class="field"><label>${esc(f.label)}</label><select name="${esc(f.key)}" ${f.required ? 'required' : ''} onchange="syncAcademicSubjectOptions()"><option value="">-- শ্রেণি নির্বাচন করুন --</option>${opts}</select></div>`;
+                    const opts = activeCls.length
+                        ? '<option value="">-- শ্রেণি নির্বাচন করুন --</option>' + activeCls.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('')
+                        : '<option value="">-- প্রথমে শ্রেণি ও বিষয় ব্যবস্থাপনায় শ্রেণি যোগ করুন --</option>';
+                    return `<div class="field"><label>${esc(f.label)}</label><select id="acadClassSelect" name="${esc(f.key)}" onchange="syncAcademicSubjectOptions()" ${f.required ? 'required' : ''}>${opts}</select></div>`;
                 }
                 if (f.type === 'subjectSelect') {
-                    return `<div class="field"><label>${esc(f.label)}</label><select name="${esc(f.key)}" ${f.required ? 'required' : ''}><option value="">-- বিষয় নির্বাচন করুন --</option></select></div>`;
+                    return `<div class="field"><label>${esc(f.label)}</label><select id="acadSubjectSelect" name="${esc(f.key)}" ${f.required ? 'required' : ''}><option value="">-- আগে শ্রেণি নির্বাচন করুন --</option></select></div>`;
+                }
+                if (f.type === 'subjectMulti') {
+                    return `<div class="field"><label>${esc(f.label)} (শ্রেণি অনুযায়ী ক্লিক করে বেছে নিন)</label><div id="acadSubjectChipBox" class="sub-chip-box"></div><input type="text" id="acadSubjectMultiInput" name="${esc(f.key)}" readonly placeholder="উপরের শ্রেণি থেকে বিষয় নির্বাচন করুন" ${f.required ? 'required' : ''}></div>`;
                 }
                 if (f.type === 'textarea') {
                     return `<div class="field"><label>${esc(f.label)}</label><textarea name="${esc(f.key)}" rows="3" placeholder="${esc(f.placeholder || '')}" ${f.required ? 'required' : ''}></textarea></div>`;
@@ -277,6 +321,7 @@
                     return;
                 }
                 e.target.reset();
+                syncAcademicSubjectOptions();
                 renderTable();
                 showStatus('সফলভাবে যুক্ত ও প্রকাশিত হয়েছে।');
                 return;
@@ -291,6 +336,7 @@
             if (res.ok && data.items) {
                 portalData[sec] = data.items;
                 e.target.reset();
+                syncAcademicSubjectOptions();
                 renderTable();
                 showStatus('সফলভাবে যুক্ত ও প্রকাশিত হয়েছে।');
             }
@@ -344,10 +390,15 @@
 
         async function hydrateOfflineAcademic() {
             if (!window.NadufmOffline) return;
+            const snap = await window.NadufmOffline.getSnapshot('bootstrap');
+            if (snap) {
+                if (Array.isArray(snap.academicClasses)) academicClasses = snap.academicClasses;
+                if (Array.isArray(snap.academicSubjects)) academicSubjects = snap.academicSubjects;
+                renderForm();
+            }
             const queue = await window.NadufmOffline.getQueue();
             const hasPending = queue.some(q => q.url && q.url.indexOf('/api/portal/academic') !== -1);
             if (!navigator.onLine || hasPending) {
-                const snap = await window.NadufmOffline.getSnapshot('bootstrap');
                 if (snap && snap.academic) {
                     portalData = snap.academic;
                     renderTable();

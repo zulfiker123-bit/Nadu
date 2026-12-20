@@ -219,134 +219,79 @@
             align-items: center;
             justify-content: center;
             gap: 7px;
-            min-height: 38px;
-            padding: 0 14px;
-            border-radius: 9px;
+            min-height: 40px;
+            padding: 0 15px;
+            border-radius: 10px;
             border: 1px solid transparent;
-            font-size: 0.87rem;
+            font-size: 0.88rem;
             font-weight: 600;
             cursor: pointer;
             text-decoration: none;
             white-space: nowrap;
             flex-shrink: 0;
-            transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, filter 0.14s ease;
+            transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.14s ease, filter 0.14s ease, border-color 0.14s ease;
         }
 
-        .btn:hover:not(:disabled) { filter: brightness(0.96); }
+        .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.03); }
+        .btn:active:not(:disabled) { transform: translateY(2px); }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn-sm { min-height: 34px; padding: 0 11px; font-size: 0.81rem; border-radius: 8px; }
+        .btn-sm { min-height: 36px; padding: 0 12px; font-size: 0.82rem; border-radius: 9px; }
 
         .btn-primary {
-            background: #15803d;
+            background: linear-gradient(180deg, #1ea34d 0%, #15803d 100%);
             color: #ffffff;
-            border-color: #15803d;
+            border-color: #146c34;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 3px 0 #0e5427, 0 5px 12px -3px rgba(21, 128, 61, 0.3);
         }
-        .btn-primary:hover:not(:disabled) { background: #14532d; border-color: #14532d; filter: none; }
+        .btn-primary:active:not(:disabled) { box-shadow: 0 1px 0 #0e5427; }
 
         .btn-dark {
-            background: #1e293b;
+            background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
             color: #ffffff;
-            border-color: #1e293b;
+            border-color: #0f172a;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 3px 0 #090e1a, 0 5px 12px -3px rgba(15, 23, 42, 0.32);
         }
+        .btn-dark:active:not(:disabled) { box-shadow: 0 1px 0 #090e1a; }
 
         .btn-blue {
-            background: #1d4ed8;
+            background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
             color: #ffffff;
-            border-color: #1d4ed8;
+            border-color: #1e40af;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 3px 0 #172f82, 0 5px 12px -3px rgba(29, 78, 216, 0.3);
         }
+        .btn-blue:active:not(:disabled) { box-shadow: 0 1px 0 #172f82; }
 
         .btn-rose {
-            background: #be123c;
+            background: linear-gradient(180deg, #e11d48 0%, #be123c 100%);
             color: #ffffff;
-            border-color: #be123c;
+            border-color: #9f1239;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 3px 0 #881337, 0 5px 12px -3px rgba(190, 18, 60, 0.3);
         }
+        .btn-rose:active:not(:disabled) { box-shadow: 0 1px 0 #881337; }
 
         .btn-amber {
-            background: #d97706;
+            background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
             color: #ffffff;
-            border-color: #d97706;
+            border-color: #b45309;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 3px 0 #92400e, 0 5px 12px -3px rgba(217, 119, 6, 0.3);
         }
+        .btn-amber:active:not(:disabled) { box-shadow: 0 1px 0 #92400e; }
 
         .btn-outline {
-            background: #ffffff;
+            background: linear-gradient(180deg, #ffffff 0%, #f2f6f4 100%);
             color: var(--text);
-            border-color: var(--border-strong);
+            border-color: rgba(15, 23, 42, 0.14);
+            box-shadow: inset 0 1px 0 #ffffff, 0 2.5px 0 rgba(15, 23, 42, 0.1), 0 4px 8px -3px rgba(15, 23, 42, 0.08);
         }
-        .btn-outline:hover:not(:disabled) {
-            background: var(--surface-subtle);
-            border-color: rgba(21, 128, 61, 0.4);
-            color: var(--brand);
-            filter: none;
-        }
+        .btn-outline:active:not(:disabled) { box-shadow: 0 1px 0 rgba(15, 23, 42, 0.1); }
 
         .btn-danger-outline {
-            background: #ffffff;
+            background: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%);
             color: var(--danger);
             border-color: #fca5a5;
+            box-shadow: inset 0 1px 0 #ffffff, 0 2.5px 0 #fca5a5, 0 4px 8px -3px rgba(185, 28, 28, 0.12);
         }
-        .btn-danger-outline:hover:not(:disabled) {
-            background: #fef2f2;
-            border-color: #ef4444;
-            filter: none;
-        }
-
-        .studio-action-menu,
-        .row-doc-menu {
-            position: relative;
-            display: inline-block;
-        }
-
-        .studio-action-menu > summary,
-        .row-doc-menu > summary {
-            list-style: none;
-            user-select: none;
-        }
-
-        .studio-action-menu > summary::-webkit-details-marker,
-        .row-doc-menu > summary::-webkit-details-marker { display: none; }
-
-        .studio-menu-list {
-            position: absolute;
-            right: 0;
-            top: calc(100% + 5px);
-            min-width: 225px;
-            background: #ffffff;
-            border: 1px solid var(--border-strong);
-            border-radius: 10px;
-            box-shadow: 0 12px 26px -6px rgba(15, 23, 42, 0.16);
-            padding: 5px;
-            z-index: 60;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .row-doc-menu .studio-menu-list {
-            min-width: 155px;
-            z-index: 45;
-        }
-
-        .studio-menu-item {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 10px;
-            border: none;
-            border-radius: 7px;
-            background: transparent;
-            color: var(--text);
-            font-size: 0.83rem;
-            font-weight: 600;
-            text-align: left;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .studio-menu-item:hover {
-            background: #f0fdf4;
-            color: var(--brand);
-        }
+        .btn-danger-outline:active:not(:disabled) { box-shadow: 0 1px 0 #fca5a5; }
 
         .btn-group {
             display: flex;
@@ -624,17 +569,17 @@
         .result-guide-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 10px;
+            gap: 12px 18px;
             margin-top: 12px;
             padding-top: 12px;
             border-top: 1px solid rgba(21, 128, 61, 0.14);
         }
 
         .result-guide-item {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 10px 12px;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 4px 0;
             display: flex;
             align-items: flex-start;
             gap: 10px;
@@ -877,23 +822,21 @@
         /* Stats Strip */
         .stats-bar {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-            gap: 1px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: var(--border);
-            overflow: hidden;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
             margin-bottom: 14px;
             font-variant-numeric: tabular-nums;
         }
 
         .stat-box {
-            padding: 10px 14px;
-            background: var(--surface-subtle);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
         }
 
-        .stat-box-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
-        .stat-box-val { font-size: 1.24rem; font-weight: 700; color: var(--text); margin-top: 1px; }
+        .stat-box-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+        .stat-box-val { font-size: 1.35rem; font-weight: 700; color: var(--text); margin-top: 2px; }
 
         .status-pass { color: #15803d; font-weight: 700; }
         .status-promoted { color: #b45309; font-weight: 700; }
@@ -968,11 +911,13 @@
         }
 
         .exam-context-bar {
-            padding: 2px 0 12px 0;
+            background: #f4fbf6;
+            border: 1px solid rgba(21, 128, 61, 0.22);
+            border-radius: 12px;
+            padding: 12px 14px;
             margin-bottom: 12px;
-            border-bottom: 1px solid var(--border);
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
             gap: 10px 12px;
             align-items: end;
         }
@@ -985,6 +930,7 @@
             flex-wrap: wrap;
             grid-column: 1 / -1;
             padding-top: 8px;
+            border-top: 1px dashed rgba(21, 128, 61, 0.2);
         }
 
         .auto-pub-check {
@@ -1008,9 +954,9 @@
         .exam-archive-wrap {
             background: var(--surface-subtle);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 11px;
             padding: 10px 12px;
-            margin-bottom: 6px;
+            margin-bottom: 12px;
         }
 
         .exam-archive-head {
@@ -1020,7 +966,7 @@
             gap: 8px;
             flex-wrap: wrap;
             margin-bottom: 8px;
-            font-size: 0.81rem;
+            font-size: 0.82rem;
             font-weight: 700;
             color: var(--muted);
         }
@@ -1028,7 +974,7 @@
         .exam-archive-pills {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
             flex-wrap: wrap;
         }
 
@@ -1036,15 +982,15 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 5px 10px;
-            border-radius: 8px;
+            padding: 6px 11px;
+            border-radius: 9px;
             border: 1px solid var(--border-strong);
             background: #ffffff;
             color: var(--text);
-            font-size: 0.81rem;
+            font-size: 0.82rem;
             font-weight: 600;
             cursor: pointer;
-            transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+            transition: all 0.14s ease;
         }
 
         .archive-pill:hover {
@@ -1054,25 +1000,30 @@
         }
 
         .archive-pill.active {
-            background: #14532d;
+            background: linear-gradient(180deg, #1ea34d 0%, #15803d 100%);
             color: #ffffff;
-            border-color: #14532d;
+            border-color: #146c34;
         }
 
         .archive-pill-cnt {
             font-size: 0.74rem;
-            opacity: 0.82;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.08);
             color: inherit;
-            font-variant-numeric: tabular-nums;
+        }
+
+        .archive-pill.active .archive-pill-cnt {
+            background: rgba(255, 255, 255, 0.22);
         }
 
         .pub-badge {
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            padding: 1px 7px;
-            border-radius: 5px;
-            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.73rem;
             font-weight: 700;
             white-space: nowrap;
         }
@@ -1080,23 +1031,25 @@
         .pub-badge--live {
             background: #dcfce7;
             color: #166534;
+            border: 1px solid #bbf7d0;
         }
 
         .pub-badge--draft {
             background: #fef3c7;
             color: #92400e;
+            border: 1px solid #fde68a;
         }
 
         .active-publish-bar {
-            border-radius: 10px;
-            padding: 8px 14px;
+            border-radius: 12px;
+            padding: 11px 15px;
             margin-bottom: 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
             flex-wrap: wrap;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
         }
 
         .active-publish-bar.is-live {
@@ -1678,6 +1631,112 @@
             margin-top: 2px;
             font-variant-numeric: tabular-nums;
         }
+
+        .promo-modal-card {
+            width: 100%;
+            max-width: 920px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+        }
+
+        .promo-info-banner {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            border-radius: 10px;
+            padding: 10px 13px;
+            font-size: 0.84rem;
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+
+        .promo-summary-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 0.84rem;
+        }
+
+        .promo-table-wrap {
+            max-height: 360px;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .promo-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+
+        .promo-table th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #f1f5f9;
+            color: var(--text);
+            text-align: left;
+            padding: 9px 10px;
+            border-bottom: 1px solid var(--border);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .promo-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        .promo-table tr.is-skipped {
+            background: #fafafa;
+            opacity: 0.68;
+        }
+
+        .promo-roll-input {
+            width: 84px;
+            height: 32px;
+            padding: 0 8px;
+            border: 1px solid var(--border-strong);
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .promo-roll-input:disabled {
+            background: #f1f5f9;
+            color: #94a3b8;
+        }
+
+        .promo-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .promo-badge-pass { background: #dcfce7; color: #166534; }
+        .promo-badge-promo { background: #fef3c7; color: #92400e; }
+        .promo-badge-fail { background: #fee2e2; color: #991b1b; }
+        .promo-badge-list { background: #e0f2fe; color: #075985; }
 
         table.tabul-table {
             width: 100%;
@@ -2332,10 +2391,10 @@
             <div class="card-head">
                 <div>
                     <h2 class="card-title"><i class="fas fa-user-graduate" aria-hidden="true"></i> শিক্ষার্থী তথ্য Excel আপলোড ও সংরক্ষণ</h2>
-                    <p class="card-sub">আপনার তৈরি .xlsx, .xls বা .csv ফাইল আপলোড করুন, শ্রেণি অনুযায়ী দেখুন ও সম্পাদনা শেষে সংরক্ষণ করুন।</p>
                 </div>
                 <div class="btn-group">
                     <span id="studentsDirtyNote" class="dirty-note"><i class="fas fa-circle" style="font-size:0.5rem;" aria-hidden="true"></i> অসংরক্ষিত পরিবর্তন</span>
+                    <button type="button" class="btn btn-amber btn-sm" onclick="openPromotionModal('students')"><i class="fas fa-graduation-cap" aria-hidden="true"></i> শ্রেণি প্রমোশন</button>
                     <a href="/api/excel/template/students" class="btn btn-outline btn-sm"><i class="fas fa-download" aria-hidden="true"></i> নমুনা Excel</a>
                     <button type="button" class="btn btn-outline btn-sm" onclick="exportSheetExcel('students')"><i class="fas fa-file-export" aria-hidden="true"></i> Excel এক্সপোর্ট</button>
                     <button type="button" id="studentsSaveBtnTop" class="btn btn-primary btn-sm" onclick="saveStudentsSheet()"><i class="fas fa-save" aria-hidden="true"></i> সংরক্ষণ করুন</button>
@@ -2347,7 +2406,7 @@
                     <div class="upload-zone-icon"><i class="fas fa-cloud-upload-alt" aria-hidden="true"></i></div>
                     <div>
                         <div style="font-weight: 700; font-size: 0.96rem;">শিক্ষার্থী তথ্যের Excel ফাইল আপলোড করুন</div>
-                        <div style="font-size: 0.82rem; color: var(--muted);">এখানে ফাইল টেনে আনুন অথবা বাটনে ক্লিক করে নির্বাচন করুন (.xlsx, .xls, .csv)।</div>
+                        <div style="font-size: 0.82rem; color: var(--muted);">.xlsx, .xls, .csv</div>
                     </div>
                 </div>
                 <div class="btn-group">
@@ -2392,22 +2451,10 @@
         <div class="card">
             <div class="card-head">
                 <div>
-                    <h2 class="card-title"><i class="fas fa-table" aria-hidden="true"></i> শ্রেণি ভিত্তিক রেজাল্ট শিট</h2>
-                    <p class="card-sub">সরাসরি নম্বর এন্ট্রি, অটো GPA, মেধা তালিকা, কমপ্লিট রেজাল্ট ডাউনলোড ও ব্যাকআপ।</p>
+                    <h2 class="card-title"><i class="fas fa-table" aria-hidden="true"></i> শ্রেণি ভিত্তিক রেজাল্ট শিট ও অটো GPA</h2>
                 </div>
                 <div class="btn-group">
-                    <span id="resultsDirtyNote" class="dirty-note">অসংরক্ষিত পরিবর্তন</span>
-                    <details class="studio-action-menu">
-                        <summary class="btn btn-outline btn-sm"><i class="fas fa-download" aria-hidden="true"></i> ডাউনলোড ও প্রিন্ট ▾</summary>
-                        <div class="studio-menu-list">
-                            <button type="button" class="studio-menu-item" onclick="exportComputedResultsExcel()"><i class="fas fa-file-excel" aria-hidden="true"></i> শ্রেণির রেজাল্ট (.xlsx)</button>
-                            <button type="button" class="studio-menu-item" onclick="exportAllClassesResultsExcel()"><i class="fas fa-file-export" aria-hidden="true"></i> সব শ্রেণির কমপ্লিট রেজাল্ট (.xlsx)</button>
-                            <button type="button" class="studio-menu-item" onclick="openCompleteTabulationInStudio()"><i class="fas fa-clipboard-list" aria-hidden="true"></i> ট্যাবুলেশন শিট (A4)</button>
-                            <button type="button" class="studio-menu-item" onclick="openBatchMarksheets()"><i class="fas fa-print" aria-hidden="true"></i> সব মার্কশিট (A4)</button>
-                        </div>
-                    </details>
-                    <button type="button" class="btn btn-outline btn-sm" onclick="openBackupModal()"><i class="fas fa-database" aria-hidden="true"></i> ব্যাকআপ ও রিস্টোর</button>
-                    <button type="button" id="resultsSaveBtnTop" class="btn btn-primary btn-sm" onclick="saveResultsSheet()"><i class="fas fa-save" aria-hidden="true"></i> সংরক্ষণ করুন</button>
+                    <span id="resultsDirtyNote" class="dirty-note"><i class="fas fa-circle" style="font-size:0.5rem;" aria-hidden="true"></i> অসংরক্ষিত পরিবর্তন</span>
                 </div>
             </div>
 
@@ -2422,25 +2469,8 @@
                     <select id="examNameSelect" onchange="onExamNameSelectChange()"></select>
                     <input type="text" id="examNameInput" class="is-hidden" style="margin-top:6px;" placeholder="যেমন: অর্ধ-বার্ষিক পরীক্ষা" oninput="onCustomExamMetaInput()">
                 </div>
-                <div class="field">
-                    <label for="examPassPercent">পাস নম্বর (%)</label>
-                    <input type="number" id="examPassPercent" min="10" max="80" value="33" oninput="updatePromoConfig()">
-                </div>
-                <div class="field">
-                    <label for="examMaxPromoteFail">অটো-প্রমোশন</label>
-                    <select id="examMaxPromoteFail" onchange="updatePromoConfig()">
-                        <option value="0">প্রমোশন বন্ধ (ফেল অকৃতকার্য)</option>
-                        <option value="1">সর্বোচ্চ ১ বিষয়ে ফেল প্রমোট</option>
-                        <option value="2">সর্বোচ্চ ২ বিষয়ে ফেল প্রমোট</option>
-                        <option value="3">সর্বোচ্চ ৩ বিষয়ে ফেল প্রমোট</option>
-                        <option value="99">সকল ফেল প্রমোট</option>
-                    </select>
-                </div>
 
                 <div class="exam-context-actions">
-                    <div class="btn-group">
-                        <button type="button" class="btn btn-outline btn-sm" onclick="importAllClassesStudentsToSheets()" title="১ম ট্যাবের শিক্ষার্থী তালিকা থেকে সব শ্রেণির রেজাল্ট শিটে রোল ও নাম আনুন"><i class="fas fa-users" aria-hidden="true"></i> সব শ্রেণিতে শিক্ষার্থী সিঙ্ক</button>
-                    </div>
                     <div class="btn-group" id="examGroupPublishControls"></div>
                 </div>
             </div>
@@ -2448,29 +2478,25 @@
             <!-- Class-wise In-App Sheet Selector Bar -->
             <div class="class-sheet-bar-wrap">
                 <div class="class-sheet-bar-head">
-                    <span><i class="fas fa-layer-group" aria-hidden="true"></i> শ্রেণি নির্বাচন করুন (প্রথম শ্রেণি থেকে ফাজিল ৩য় বর্ষ)</span>
+                    <span><i class="fas fa-layer-group" aria-hidden="true"></i> শ্রেণি নির্বাচন করুন</span>
                     <span id="examArchiveSummary"></span>
                 </div>
                 <div class="class-sheet-bar" id="classSheetTabsBar" role="tablist" aria-label="শ্রেণি ভিত্তিক রেজাল্ট শিট"></div>
             </div>
 
+            <div class="exam-archive-wrap" id="examArchiveWrap">
+                <div class="exam-archive-head">
+                    <span><i class="fas fa-history" aria-hidden="true"></i> সংরক্ষিত পরীক্ষা</span>
+                </div>
+                <div class="exam-archive-pills" id="examArchivePills"></div>
+                <div class="uploaded-cls-strip" id="uploadedClassesStrip"></div>
+            </div>
+
             <div id="resultsUploadStatus" class="upload-status-box" style="margin-bottom: 10px;"></div>
 
-            <details class="adv-details" id="examArchiveDetails">
-                <summary><i class="fas fa-history" aria-hidden="true"></i> সংরক্ষিত পরীক্ষা, আর্কাইভ ও শ্রেণি প্রকাশনা তালিকা</summary>
-                <div class="exam-archive-wrap" id="examArchiveWrap">
-                    <div class="exam-archive-head">
-                        <span>সংরক্ষিত পরীক্ষা (১-ক্লিকে সুইচ করুন)</span>
-                        <span style="font-size:0.78rem; color:var(--muted);">যেকোনো সাল বা পরীক্ষা বেছে নিন</span>
-                    </div>
-                    <div class="exam-archive-pills" id="examArchivePills"></div>
-                    <div class="uploaded-cls-strip" id="uploadedClassesStrip"></div>
-                </div>
-            </details>
-
-            <details class="adv-details">
-                <summary><i class="fas fa-file-excel" aria-hidden="true"></i> আগে তৈরি করা Excel / CSV ফাইল থেকে ইমপোর্ট করুন</summary>
-                <div class="exam-context-bar" style="margin-top:8px;">
+            <details class="adv-details" style="margin-bottom: 10px;">
+                <summary><i class="fas fa-file-excel" aria-hidden="true"></i> ঐচ্ছিক: আগে তৈরি করা Excel / CSV ফাইল থেকে ইমপোর্ট করুন</summary>
+                <div class="exam-context-bar" style="margin-top:10px;">
                     <div class="field">
                         <label for="examClassSelect">ইমপোর্ট শ্রেণি</label>
                         <select id="examClassSelect" onchange="onExamClassSelectChange()"></select>
@@ -2480,12 +2506,16 @@
                         <select id="examSubjectSelect" onchange="onExamSubjectSelectChange()"></select>
                     </div>
                     <div id="singleSubjectExtras" class="single-sub-extra is-hidden">
-                        <div class="field" style="width:130px;">
-                            <label for="singleSubjectFullMarks">পূর্ণমান (কারিকুলাম)</label>
-                            <input type="number" id="singleSubjectFullMarks" min="5" max="500" value="100" readonly style="background:#f1f5f3; font-weight:700; color:#14532d; cursor:not-allowed;">
+                        <div class="field is-hidden" id="customSubjectNameWrap" style="flex:1 1 180px;">
+                            <label for="customSubjectNameInput">বিষয়ের নাম</label>
+                            <input type="text" id="customSubjectNameInput" placeholder="নির্ধারিত বিষয়" oninput="updateUnifiedUploadTargetLabel()">
                         </div>
-                        <label class="auto-pub-check" style="margin-top:16px; opacity:0.85;">
-                            <input type="checkbox" id="singleSubjectIsOptional" disabled>
+                        <div class="field" style="width:120px;">
+                            <label for="singleSubjectFullMarks">পূর্ণমান</label>
+                            <input type="number" id="singleSubjectFullMarks" min="5" max="500" value="100" readonly oninput="updateUnifiedUploadTargetLabel()">
+                        </div>
+                        <label class="auto-pub-check" style="margin-top:16px;">
+                            <input type="checkbox" id="singleSubjectIsOptional" onchange="updateUnifiedUploadTargetLabel()">
                             <span>৪র্থ বিষয়</span>
                         </label>
                     </div>
@@ -2494,7 +2524,7 @@
                             <input type="checkbox" id="autoPublishOnUpload">
                             <span>ইমপোর্টের পর সরাসরি প্রকাশ করুন</span>
                         </label>
-                        <a href="/api/excel/template/results" class="btn btn-outline btn-sm"><i class="fas fa-download" aria-hidden="true"></i> নমুনা Excel</a>
+                        <a id="resultTemplateDownloadLink" href="/api/excel/template/results" class="btn btn-outline btn-sm"><i class="fas fa-download" aria-hidden="true"></i> নমুনা Excel</a>
                     </div>
                 </div>
                 <div class="upload-zone" id="unifiedResultDropZone" style="margin-bottom: 4px;">
@@ -2502,7 +2532,7 @@
                         <div class="upload-zone-icon"><i class="fas fa-file-excel" aria-hidden="true"></i></div>
                         <div>
                             <div id="unifiedUploadTargetTitle" style="font-weight: 700; font-size: 0.94rem; color: var(--brand);">Excel / CSV ইমপোর্ট</div>
-                            <div id="unifiedUploadTargetSub" style="font-size: 0.82rem; color: var(--muted);">চাইলে বাইরে তৈরি করা Excel বা CSV ফাইল টেনে আনুন অথবা বাটনে ক্লিক করুন।</div>
+                            <div id="unifiedUploadTargetSub" style="font-size: 0.82rem; color: var(--muted);">.xlsx, .xls, .csv</div>
                         </div>
                     </div>
                     <div class="btn-group">
@@ -2513,66 +2543,33 @@
                     </div>
                 </div>
             </details>
-
-            <details class="adv-details">
-                <summary><i class="fas fa-cog" aria-hidden="true"></i> বিষয়সমূহ, পূর্ণমান, প্রমোশন মন্তব্য ও ফিল্ড ম্যাপিং (<span id="advConfigClassLabel"></span>)</summary>
-                <div class="grid-2" style="margin-bottom: 12px;">
-                    <div class="field">
-                        <label>প্রমোশন মন্তব্য</label>
-                        <input type="text" id="examPromoLabel" value="বিশেষ বিবেচনায় প্রমোটেড" oninput="updatePromoConfig()">
-                    </div>
-                    <div class="btn-group" style="align-items:flex-end;">
-                        <button type="button" class="btn btn-amber btn-sm" onclick="bulkPromoteFailed(true)"><i class="fas fa-check-double" aria-hidden="true"></i> সকল ফেলকৃত প্রমোট করুন</button>
-                        <button type="button" class="btn btn-outline btn-sm" onclick="bulkPromoteFailed(null)"><i class="fas fa-undo" aria-hidden="true"></i> প্রমোশন রিসেট</button>
-                    </div>
-                </div>
-                <div style="font-weight:700; font-size:0.84rem; color:var(--brand); margin-bottom:8px;">বিষয়সমূহ ও পূর্ণমান <span style="font-weight:500; color:var(--muted);">(কলাম হেডিং থেকেও পরিবর্তনযোগ্য)</span>:</div>
-                <div class="subject-marks-grid" id="resultsSubjectsGrid"></div>
-                <div class="quick-entry-subadd" style="margin:8px 0 14px;">
-                    <select id="advNewSubSelect" style="min-width:240px;"></select>
-                    <button type="button" class="btn btn-outline btn-sm" onclick="addCurriculumSubjectColumn('advNewSubSelect')"><i class="fas fa-plus" aria-hidden="true"></i> বিষয় যোগ করুন</button>
-                </div>
-                <div style="font-weight:700; font-size:0.84rem; color:var(--brand); margin:8px 0;">কলাম ফিল্ড ম্যাপিং:</div>
-                <div class="grid-4" id="resultsMappingGrid"></div>
-            </details>
         </div>
 
         <div id="activeExamPublishBanner" class="active-publish-bar is-draft is-hidden"></div>
 
+        <!-- পরিসংখ্যান সেকশন -->
+        <div id="resultStatsSection">
+            <div class="stats-section-head">
+                <h3 class="stats-section-title"><i class="fas fa-chart-pie" aria-hidden="true"></i> পরিসংখ্যান — <span id="statsSelectedClassTitle"></span></h3>
+                <span class="stats-overall-meta" id="statsOverallSummary"></span>
+            </div>
+            <div class="stats-bar" id="resultStatsBar"></div>
+        </div>
+
         <!-- Result, Merit List & Marksheet Spreadsheet Card -->
         <div class="card">
-            <div id="resultStatsSection">
-                <div class="stats-section-head">
-                    <h3 class="stats-section-title" id="statsSelectedClassTitle"></h3>
-                    <span class="stats-overall-meta" id="statsOverallSummary"></span>
-                </div>
-                <div class="stats-bar" id="resultStatsBar"></div>
-            </div>
-
-            <div class="card-head">
-                <div class="btn-group">
-                    <select id="resultsTableClassSelect" class="is-hidden" aria-hidden="true" onchange="selectClassResult(this.value)"></select>
-                    <div class="seg-group" role="tablist" aria-label="ফলাফল দেখার ধরন">
-                        <button type="button" class="seg-btn active" id="btnViewEditor" onclick="setResultSubView('editor')">রেজাল্ট শিট</button>
-                        <button type="button" class="seg-btn" id="btnViewQuick" onclick="setResultSubView('quick')">দ্রুত এন্ট্রি</button>
-                        <button type="button" class="seg-btn" id="btnViewMerit" onclick="setResultSubView('merit')">মেধা তালিকা</button>
-                        <button type="button" class="seg-btn" id="btnViewMarksheet" onclick="setResultSubView('marksheet')">মার্কশিট</button>
-                    </div>
-                    <div class="seg-group" role="tablist" aria-label="ফলাফল স্ট্যাটাস ফিল্টার">
-                        <button type="button" class="seg-btn active" data-res-status="all" onclick="setResultStatusFilter('all')">সকল</button>
-                        <button type="button" class="seg-btn" data-res-status="Passed" onclick="setResultStatusFilter('Passed')">উত্তীর্ণ</button>
-                        <button type="button" class="seg-btn" data-res-status="Promoted" onclick="setResultStatusFilter('Promoted')">প্রমোটেড</button>
-                        <button type="button" class="seg-btn" data-res-status="Failed" onclick="setResultStatusFilter('Failed')">অকৃতকার্য</button>
-                    </div>
-                </div>
-                <div class="btn-group">
-                    <input type="search" id="resultsSearchInput" class="search-toolbar-input" placeholder="নাম বা রোল খুঁজুন..." oninput="renderResultsTable()" style="min-width:155px;">
-                    <button type="button" class="btn btn-outline btn-sm" onclick="importStudentsToResultSheet()" title="শিক্ষার্থী তালিকা থেকে এই শ্রেণির রোল ও নাম নিয়ে আসুন"><i class="fas fa-user-plus" aria-hidden="true"></i> শিক্ষার্থী আনুন</button>
-                    <button type="button" class="btn btn-outline btn-sm" onclick="addMultipleResultRows(5)" title="খালি ৫টি সারি যোগ করুন">+৫ সারি</button>
-                    <button type="button" class="btn btn-outline btn-sm" onclick="addResultRow()">+১ সারি</button>
-                </div>
-            </div>
             <div id="resultsTableContainer"></div>
+        </div>
+
+        <div class="card">
+            <div class="btn-group">
+                <button type="button" class="btn btn-outline btn-sm" onclick="exportComputedResultsExcel()" title="বর্তমান শ্রেণির সম্পূর্ণ রেজাল্ট Excel ডাউনলোড"><i class="fas fa-file-excel" aria-hidden="true"></i> শ্রেণির Excel</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="exportAllClassesResultsExcel()" title="সকল শ্রেণির কমপ্লিট রেজাল্ট একসাথে ডাউনলোড"><i class="fas fa-file-export" aria-hidden="true"></i> সব শ্রেণির কমপ্লিট রেজাল্ট</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openCompleteTabulationInStudio()" title="সম্পূর্ণ ট্যাবুলেশন শিট প্রিন্ট ও PDF"><i class="fas fa-clipboard-list" aria-hidden="true"></i> ট্যাবুলেশন (A4)</button>
+                <button type="button" class="btn btn-blue btn-sm" onclick="openBatchMarksheets()"><i class="fas fa-print" aria-hidden="true"></i> সব মার্কশিট (A4)</button>
+                <button type="button" class="btn btn-amber btn-sm" onclick="openBackupModal()"><i class="fas fa-database" aria-hidden="true"></i> ব্যাকআপ ও রিস্টোর</button>
+                <button type="button" id="resultsSaveBtnTop" class="btn btn-primary btn-sm" onclick="saveResultsSheet()"><i class="fas fa-save" aria-hidden="true"></i> ফলাফল সংরক্ষণ</button>
+            </div>
         </div>
     </section>
 
@@ -2584,7 +2581,6 @@
             <div class="card-head">
                 <div>
                     <h2 class="card-title"><i class="fas fa-folder-open" aria-hidden="true"></i> সকল ডকুমেন্টস Excel আপলোড ও সংরক্ষণ</h2>
-                    <p class="card-sub">প্রশংসা পত্র ও প্রত্যায়ন পত্রের তথ্য Excel-এ আপলোড করুন, শ্রেণি অনুযায়ী দেখুন এবং সরাসরি A4 ডকুমেন্ট তৈরি করুন।</p>
                 </div>
                 <div class="btn-group">
                     <span id="documentsDirtyNote" class="dirty-note"><i class="fas fa-circle" style="font-size:0.5rem;" aria-hidden="true"></i> অসংরক্ষিত পরিবর্তন</span>
@@ -2599,7 +2595,7 @@
                     <div class="upload-zone-icon"><i class="fas fa-folder-plus" aria-hidden="true"></i></div>
                     <div>
                         <div style="font-weight: 700; font-size: 0.96rem;">সকল ডকুমেন্টস Excel ফাইল আপলোড করুন</div>
-                        <div style="font-size: 0.82rem; color: var(--muted);">এখানে ফাইল টেনে আনুন অথবা বাটনে ক্লিক করে নির্বাচন করুন (.xlsx, .xls, .csv)।</div>
+                        <div style="font-size: 0.82rem; color: var(--muted);">.xlsx, .xls, .csv</div>
                     </div>
                 </div>
                 <div class="btn-group">
@@ -2726,7 +2722,7 @@
                         <div class="field"><label>রোল / আইডি</label><input type="text" id="fRoll" oninput="renderA4Document()"></div>
                         <div class="field"><label>পিতার নাম</label><input type="text" id="fFather" oninput="renderA4Document()"></div>
                         <div class="field"><label>মাতার নাম</label><input type="text" id="fMother" oninput="renderA4Document()"></div>
-                        <div class="field"><label for="fClass">শ্রেণি</label><select id="fClass" onchange="renderA4Document()"></select></div>
+                        <div class="field"><label>শ্রেণি</label><input type="text" id="fClass" oninput="renderA4Document()"></div>
                         <div class="field"><label>শিক্ষাবর্ষ / সেশন</label><input type="text" id="fSession" value="২০২৫-২০২৬" oninput="renderA4Document()"></div>
                         <div class="field"><label>জন্ম তারিখ</label><input type="text" id="fDob" oninput="renderA4Document()"></div>
                         <div class="field"><label>রেজিস্ট্রেশন নং</label><input type="text" id="fReg" oninput="renderA4Document()"></div>
@@ -2749,8 +2745,7 @@
                 <div class="card no-print">
                     <div class="card-head" style="margin-bottom: 10px; padding-bottom: 10px;">
                         <div>
-                            <h3 class="card-title"><i class="fas fa-file-invoice" aria-hidden="true"></i> A4 প্রিভিউ ও প্রিন্ট (একই সুতোয় গাঁথা ডকুমেন্ট)</h3>
-                            <p class="card-sub">একজন শিক্ষার্থী নির্বাচন করে নিচের যেকোনো ডকুমেন্টে ক্লিক করলে সাথে সাথেই প্রিভিউ ও প্রিন্ট প্রস্তুত হবে।</p>
+                            <h3 class="card-title"><i class="fas fa-file-invoice" aria-hidden="true"></i> A4 প্রিভিউ ও প্রিন্ট</h3>
                         </div>
                         <div class="btn-group">
                             <% if (hideTabs && initialTab !== 'docstudio') { %>
@@ -2788,7 +2783,6 @@
         <div class="card-head" style="margin-bottom:14px; padding-bottom:10px;">
             <div>
                 <h3 id="backupModalTitle" class="card-title"><i class="fas fa-database" aria-hidden="true"></i> রেজাল্ট ও তথ্য ব্যাকআপ ও রিস্টোর</h3>
-                <p class="card-sub">সকল শ্রেণির রেজাল্ট শিট ও শিক্ষার্থীর তথ্য অ্যাপের সার্ভারে স্ন্যাপশট হিসেবে অথবা ডিভাইসে ফাইল হিসেবে সংরক্ষণ করুন।</p>
             </div>
             <button type="button" class="btn btn-outline btn-sm" onclick="closeBackupModal()" aria-label="বন্ধ করুন">&times; বন্ধ</button>
         </div>
@@ -2818,6 +2812,91 @@
                 <button type="button" class="btn btn-outline btn-sm" onclick="refreshBackupList()"><i class="fas fa-sync-alt" aria-hidden="true"></i> রিফ্রেশ</button>
             </div>
             <div id="backupSnapshotList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Class Promotion Modal -->
+<div id="promotionModal" class="backup-modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="promotionModalTitle" onclick="if(event.target===this) closePromotionModal()">
+    <div class="promo-modal-card">
+        <div class="card-head" style="margin-bottom:12px; padding-bottom:10px;">
+            <div>
+                <h3 id="promotionModalTitle" class="card-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> শিক্ষার্থী শ্রেণি প্রমোশন ও স্থায়ী প্রোফাইল আপডেট</h3>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closePromotionModal()" aria-label="বন্ধ করুন">&times; বন্ধ</button>
+        </div>
+
+        <div class="promo-info-banner">
+            <strong>স্থায়ী প্রোফাইল ও রেজাল্ট সুরক্ষা:</strong> প্রমোশন দিলে শিক্ষার্থীর ব্যক্তিগত তথ্য (নাম, পিতা-মাতা, জন্ম তারিখ, মোবাইল, ছবি ও আইডি) অক্ষুণ্ণ রেখে নতুন শ্রেণি, নতুন রোল ও শিক্ষাবর্ষে নেওয়া হবে। আগের শ্রেণির পুরোনো রেজাল্ট শিট হিস্ট্রি হিসেবে সম্পূর্ণ অটুট থাকবে এবং পুরোনো শ্রেণিতে ডুপ্লিকেট শিক্ষার্থী তৈরি হবে না।
+        </div>
+
+        <div class="backup-section-box">
+            <div class="grid-3" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
+                <div class="field">
+                    <label for="promoSourceSelect">১. কোন শ্রেণি / রেজাল্ট থেকে প্রমোশন দেবেন</label>
+                    <select id="promoSourceSelect" onchange="onPromotionSourceChange()"></select>
+                </div>
+                <div class="field">
+                    <label for="promoTargetClassSelect">২. পরবর্তী (টার্গেট) শ্রেণি</label>
+                    <select id="promoTargetClassSelect"></select>
+                </div>
+                <div class="field">
+                    <label for="promoTargetYearInput">৩. নতুন শিক্ষাবর্ষ (সাল)</label>
+                    <input type="text" id="promoTargetYearInput" list="promoYearSuggestions" placeholder="যেমন: ২০২৬">
+                    <datalist id="promoYearSuggestions">
+                        <option value="২০২৬">
+                        <option value="২০২৭">
+                        <option value="২০২৮">
+                        <option value="২০২৫">
+                    </datalist>
+                </div>
+            </div>
+        </div>
+
+        <div class="promo-summary-strip">
+            <div id="promoSummaryStats" style="font-weight:600; color:var(--text);">মোট: ০ জন</div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-outline btn-sm" onclick="applyAutoPromoRolls('merit')"><i class="fas fa-sort-numeric-down" aria-hidden="true"></i> মেধাক্রমে রোল (১, ২...)</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="applyAutoPromoRolls('keep')"><i class="fas fa-history" aria-hidden="true"></i> আগের রোল রাখুন</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="setPromotionCheckAll('passed')">শুধু উত্তীর্ণ</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="setPromotionCheckAll('all')">সব সিলেক্ট</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="setPromotionCheckAll('none')">সব বাদ</button>
+            </div>
+        </div>
+
+        <div class="promo-table-wrap">
+            <table class="promo-table">
+                <thead>
+                    <tr>
+                        <th style="width:74px;">প্রমোট?</th>
+                        <th style="width:110px;">পূর্বের রোল</th>
+                        <th>শিক্ষার্থী ও পিতার নাম</th>
+                        <th style="width:190px;">ফলাফল / উৎস</th>
+                        <th style="width:120px;">নতুন রোল</th>
+                    </tr>
+                </thead>
+                <tbody id="promoCandidatesBody"></tbody>
+            </table>
+        </div>
+
+        <div class="backup-section-box" style="margin-bottom:14px;">
+            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
+                <label class="auto-pub-check" style="margin:0;">
+                    <input type="checkbox" id="promoSyncExamCheck" checked onchange="document.getElementById('promoTargetExamName').disabled = !this.checked;">
+                    <span>প্রমোশনের সাথে সাথে নতুন শ্রেণির নম্বর/রেজাল্ট শিটেও শিক্ষার্থী তালিকা তৈরি করুন</span>
+                </label>
+                <select id="promoTargetExamName" style="height:36px; padding:0 10px; border:1px solid var(--border-strong); border-radius:8px; font-family:inherit; font-size:0.86rem;">
+                    <option value="অর্ধ-বার্ষিক পরীক্ষা">অর্ধ-বার্ষিক পরীক্ষা</option>
+                    <option value="বার্ষিক পরীক্ষা">বার্ষিক পরীক্ষা</option>
+                    <option value="১ম সাময়িক পরীক্ষা">১ম সাময়িক পরীক্ষা</option>
+                    <option value="২য় সাময়িক পরীক্ষা">২য় সাময়িক পরীক্ষা</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" onclick="closePromotionModal()">বাতিল</button>
+            <button type="button" id="promoSubmitBtn" class="btn btn-primary" onclick="submitStudentPromotion()"><i class="fas fa-check-circle" aria-hidden="true"></i> নির্বাচিত শিক্ষার্থীদের প্রমোশন দিন</button>
         </div>
     </div>
 </div>
@@ -2952,7 +3031,9 @@
                 results: state.results,
                 documents: state.documents,
                 classMap: state.classMap,
+                academicClasses: state.academicClasses,
                 academicSubjects: state.academicSubjects,
+                academicYears: state.academicYears,
             });
         }
     }
@@ -2963,7 +3044,9 @@
         if (newState.results) state.results = newState.results;
         if (newState.documents) state.documents = newState.documents;
         if (newState.classMap) state.classMap = newState.classMap;
+        if (Array.isArray(newState.academicClasses)) state.academicClasses = newState.academicClasses;
         if (Array.isArray(newState.academicSubjects)) state.academicSubjects = newState.academicSubjects;
+        if (Array.isArray(newState.academicYears)) state.academicYears = newState.academicYears;
         if (Array.isArray(newState.backups)) state.backups = newState.backups;
         markDirty('students', false);
         markDirty('results', false);
@@ -3001,13 +3084,24 @@
         };
     }
 
+    function getFirstActiveClassId() {
+        const activeCls = Array.isArray(state.academicClasses)
+            ? state.academicClasses.filter((c) => c && c.active !== false)
+            : [];
+        if (activeCls.length > 0) return String(activeCls[0].id);
+        const mapKeys = Object.keys(state.classMap || {});
+        if (mapKeys.length > 0) return String(mapKeys[0]);
+        return '6';
+    }
+
     const _initCtx = getInitialExamContext();
     let selectedAdminYear = _initCtx.year;
     let selectedAdminExamName = _initCtx.examName;
+    const _initActiveEx = state.results?.exams?.[state.results?.activeExamId];
     let selectedAdminClassId = String(
-        (state.results?.exams?.[state.results?.activeExamId]?.classId)
-        || Object.keys(state.classMap || {})[0]
-        || ''
+        (_initActiveEx?.classId && state.classMap?.[_initActiveEx.classId])
+            ? _initActiveEx.classId
+            : getFirstActiveClassId()
     );
     let selectedAdminSubject = '__all__';
 
@@ -3017,24 +3111,27 @@
         const cur = exams[id];
         if (
             cur
+            && (!cur.classId || Boolean(state.classMap?.[String(cur.classId)]))
             && normExamMetaClient(cur.year, '২০২৬') === normExamMetaClient(selectedAdminYear, '২০২৬')
             && normExamMetaClient(cur.examName, 'বার্ষিক পরীক্ষা') === normExamMetaClient(selectedAdminExamName, 'বার্ষিক পরীক্ষা')
         ) {
             return cur;
         }
         const matchedInCtx = Object.values(exams).find((ex) => (
-            normExamMetaClient(ex.year, '২০২৬') === normExamMetaClient(selectedAdminYear, '২০২৬')
+            (!ex.classId || Boolean(state.classMap?.[String(ex.classId)]))
+            && normExamMetaClient(ex.year, '২০২৬') === normExamMetaClient(selectedAdminYear, '২০২৬')
             && normExamMetaClient(ex.examName, 'বার্ষিক পরীক্ষা') === normExamMetaClient(selectedAdminExamName, 'বার্ষিক পরীক্ষা')
             && Array.isArray(ex.rows) && ex.rows.length > 0
         )) || Object.values(exams).find((ex) => (
-            normExamMetaClient(ex.year, '২০২৬') === normExamMetaClient(selectedAdminYear, '২০২৬')
+            (!ex.classId || Boolean(state.classMap?.[String(ex.classId)]))
+            && normExamMetaClient(ex.year, '২০২৬') === normExamMetaClient(selectedAdminYear, '২০২৬')
             && normExamMetaClient(ex.examName, 'বার্ষিক পরীক্ষা') === normExamMetaClient(selectedAdminExamName, 'বার্ষিক পরীক্ষা')
         ));
         if (matchedInCtx) {
             state.results.activeExamId = matchedInCtx.id;
             return matchedInCtx;
         }
-        return ensureClassExamRecord(Object.keys(state.classMap || {})[0] || '');
+        return ensureClassExamRecord(getFirstActiveClassId());
     }
 
     const SCIENCE_SUBJECT_RE_CLIENT = /পদার্থ|রসায়ন|রসায়ন|জীব\s*বিজ্ঞান|জীববিজ্ঞান|উচ্চতর\s*গণিত|physics|chemistry|biology|higher\s*math/i;
@@ -3232,8 +3329,8 @@
         return units;
     }
 
-    function evalSinglePaperClient(rawVal, fm, passPercent) {
-        const up = rawVal.toUpperCase();
+    function evalSinglePaperClient(rawVal, fm, passPercent, customPassMarks = 0) {
+        const up = String(rawVal || '').toUpperCase();
         const isAbsent = up === 'A' || up === 'ABS' || up === 'ABSENT' || rawVal === 'অনুপস্থিত';
         let mark = 0;
         let isFail = false;
@@ -3242,9 +3339,70 @@
         } else {
             const p = parseFloat(enNum(rawVal));
             mark = Number.isNaN(p) ? 0 : p;
-            if (Math.round(mark * 10000) < Math.round(fm * passPercent * 100)) isFail = true;
+            const customPm = Number(customPassMarks) > 0 ? Number(customPassMarks) : 0;
+            if (customPm > 0) {
+                if (Math.round(mark * 10000) < Math.round(customPm * 10000)) isFail = true;
+            } else if (Math.round(mark * 10000) < Math.round(fm * passPercent * 100)) {
+                isFail = true;
+            }
         }
         return { isAbsent, mark, isFail };
+    }
+
+    function getCurriculumSubjectsForClassClient(classId) {
+        const cid = String(classId || '').trim();
+        const list = Array.isArray(state.academicSubjects) ? state.academicSubjects : [];
+        return list
+            .filter((s) => {
+                if (!s || s.active === false) return false;
+                const cids = Array.isArray(s.classIds) ? s.classIds.map(String) : [];
+                if (!cid) return cids.length === 0;
+                return cids.length === 0 || cids.includes(cid);
+            })
+            .slice()
+            .sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999))
+            .map((s) => {
+                const defaultFm = Number(s.fullMarks) > 0 ? Number(s.fullMarks) : 100;
+                const overrideFm = cid && s.classFullMarks && Number(s.classFullMarks[cid]) > 0 ? Number(s.classFullMarks[cid]) : 0;
+                const fm = overrideFm > 0 ? overrideFm : defaultFm;
+                const basePass = Number(s.passMarks) > 0 ? Number(s.passMarks) : Math.ceil((defaultFm * 33) / 100);
+                const pm = overrideFm > 0 && defaultFm > 0
+                    ? Math.max(1, Math.min(fm, Math.round((basePass * fm) / defaultFm)))
+                    : Math.min(fm, basePass);
+                const isOpt = Boolean(s.isOptional);
+                const name = String(s.name || '').trim();
+                const sid = String(s.id || '').trim() || `sub_${Math.random().toString(36).slice(2, 7)}`;
+                return {
+                    key: `sub_${sid}`,
+                    curriculumId: sid,
+                    name,
+                    label: `${name} (${fm})${isOpt ? ' (4th)' : ''}`,
+                    isSubject: true,
+                    fullMarks: fm,
+                    passMarks: pm,
+                    isOptional: isOpt,
+                };
+            });
+    }
+
+    function resolveCurriculumSubjectMatchClient(classId, subjectLabel) {
+        const titleNorm = normalizeSubCanonicalClient(stripSubDecorClient(subjectLabel));
+        if (!titleNorm) return null;
+        const list = getCurriculumSubjectsForClassClient(classId);
+        return list.find((s) => normalizeSubCanonicalClient(s.name) === titleNorm)
+            || list.find((s) => {
+                const sn = normalizeSubCanonicalClient(s.name);
+                return sn && (sn.includes(titleNorm) || titleNorm.includes(sn));
+            })
+            || null;
+    }
+
+    function getColEffectivePassMarksClient(subCol, classId) {
+        const directPm = Number(subCol?.passMarks);
+        if (Number.isFinite(directPm) && directPm > 0) return directPm;
+        const match = resolveCurriculumSubjectMatchClient(classId, subCol?.label || '');
+        if (match && Number(match.passMarks) > 0) return Number(match.passMarks);
+        return 0;
     }
 
     function recomputeExamClient(exam) {
@@ -3293,8 +3451,9 @@
 
             const pushSingle = (subCol, subName, rawVal, isOptTag) => {
                 const fm = Number(subCol.fullMarks) > 0 ? Number(subCol.fullMarks) : 100;
+                const customPm = getColEffectivePassMarksClient(subCol, exam.classId);
                 if (SCIENCE_SUBJECT_RE_CLIENT.test(String(subCol.label || ''))) hasScienceSubject = true;
-                const { isAbsent, mark, isFail } = evalSinglePaperClient(rawVal, fm, passPercent);
+                const { isAbsent, mark, isFail } = evalSinglePaperClient(rawVal, fm, passPercent, customPm);
                 if (isAbsent) absentSubjects++;
                 const [grade, gp] = getGradeClient(mark, fm, isFail);
                 totalObtained += mark;
@@ -3304,6 +3463,7 @@
                     keys: [subCol.key],
                     name: subName,
                     fullMarks: fm,
+                    passMarks: customPm > 0 ? customPm : Math.ceil((fm * passPercent) / 100),
                     rawVal,
                     obtained: isAbsent ? 'Abs' : bnNum(mark),
                     numericMark: Math.round(mark * 100) / 100,
@@ -3332,15 +3492,20 @@
 
                     const f1 = Number(unit.first.fullMarks) > 0 ? Number(unit.first.fullMarks) : 100;
                     const f2 = Number(unit.second.fullMarks) > 0 ? Number(unit.second.fullMarks) : 100;
+                    const pm1 = getColEffectivePassMarksClient(unit.first, exam.classId);
+                    const pm2 = getColEffectivePassMarksClient(unit.second, exam.classId);
                     if (SCIENCE_SUBJECT_RE_CLIENT.test(`${unit.first.label} ${unit.second.label}`)) hasScienceSubject = true;
-                    const p1 = evalSinglePaperClient(v1, f1, passPercent);
-                    const p2 = evalSinglePaperClient(v2, f2, passPercent);
+                    const p1 = evalSinglePaperClient(v1, f1, passPercent, pm1);
+                    const p2 = evalSinglePaperClient(v2, f2, passPercent, pm2);
                     const combinedAbsent = p1.isAbsent && p2.isAbsent;
                     if (combinedAbsent) absentSubjects++;
                     const sumMark = Math.round((p1.mark + p2.mark) * 100) / 100;
                     const sumFm = f1 + f2;
                     const avgMark = Math.round((sumMark / 2) * 100) / 100;
-                    const combinedTotalFail = Math.round(sumMark * 10000) < Math.round(sumFm * passPercent * 100);
+                    const combinedPassReq = (pm1 > 0 && pm2 > 0) ? (pm1 + pm2) : 0;
+                    const combinedTotalFail = combinedPassReq > 0
+                        ? (Math.round(sumMark * 10000) < Math.round(combinedPassReq * 10000))
+                        : (Math.round(sumMark * 10000) < Math.round(sumFm * passPercent * 100));
                     const isFail = p1.isFail || p2.isFail || combinedTotalFail;
                     const [grade, gp] = getGradeClient(sumMark, sumFm, isFail);
                     totalObtained += sumMark;
@@ -3576,7 +3741,7 @@
         if (target === 'results') {
             const exam = getActiveExam();
             fd.append('examId', exam.id);
-            fd.append('classId', exam.classId ?? (Object.keys(state.classMap || {})[0] || ''));
+            fd.append('classId', exam.classId ?? '6');
             fd.append('className', exam.className || '');
             fd.append('examName', exam.examName || 'বার্ষিক পরীক্ষা');
             fd.append('year', exam.year || '২০২৬');
@@ -3804,20 +3969,9 @@
                         ${indexedRows.map(({ r, i }, sl) => `
                             <tr>
                                 <td>${bnNum(sl + 1)}</td>
-                                ${sheet.columns.map((c) => {
-                                    if (c.key === sheet.mapping?.class_name) {
-                                        const curClsVal = String(r[c.key] ?? '').trim();
-                                        const clsNames = Object.values(state.classMap || {}).map((info) => String(info?.name || '').trim()).filter(Boolean);
-                                        const hasMatch = !curClsVal || clsNames.includes(curClsVal);
-                                        const clsOpts = [
-                                            '<option value="">-- শ্রেণি নির্বাচন --</option>',
-                                            ...(hasMatch ? [] : [`<option value="${esc(curClsVal)}" selected>${esc(curClsVal)}</option>`]),
-                                            ...clsNames.map((cn) => `<option value="${esc(cn)}" ${cn === curClsVal ? 'selected' : ''}>${esc(cn)}</option>`),
-                                        ].join('');
-                                        return `<td><select class="cell-input" data-col-key="${esc(c.key)}" onchange="updateSimpleCell('${type}', ${i}, this.dataset.colKey, this.value)">${clsOpts}</select></td>`;
-                                    }
-                                    return `<td><input class="cell-input" data-col-key="${esc(c.key)}" value="${esc(r[c.key] ?? '')}" onchange="updateSimpleCell('${type}', ${i}, this.dataset.colKey, this.value)"></td>`;
-                                }).join('')}
+                                ${sheet.columns.map((c) => `
+                                    <td><input class="cell-input" data-col-key="${esc(c.key)}" value="${esc(r[c.key] ?? '')}" onchange="updateSimpleCell('${type}', ${i}, this.dataset.colKey, this.value)"></td>
+                                `).join('')}
                                 <td style="white-space:nowrap;">
                                     ${type === 'students' ? `
                                         <button type="button" class="btn btn-outline btn-sm" onclick="openInDocStudio('students', ${i}, 'admit')" title="এডমিট কার্ড">এডমিট</button>
@@ -3967,57 +4121,25 @@
         return matching.find((ex) => Array.isArray(ex.rows) && ex.rows.length > 0) || matching[0];
     }
 
-    function getConfiguredSubjectsForClass(classId) {
-        const cid = String(classId || '').trim();
-        const catalog = Array.isArray(state.academicSubjects) ? state.academicSubjects : null;
-        if (!catalog) return [];
-        const matched = catalog.filter((s) => {
-            if (!s || s.active === false) return false;
-            const cids = Array.isArray(s.classIds) ? s.classIds : [];
-            if (!cid || cid === 'auto') return true;
-            return cids.length === 0 || cids.includes(cid);
-        });
-        return matched.map((s, idx) => {
-            const fm = (cid && s.classFullMarks && Number(s.classFullMarks[cid]) > 0)
-                ? Number(s.classFullMarks[cid])
-                : (Number(s.fullMarks) || 100);
-            const slug = enNum(String(s.name || 'sub'))
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, '_')
-                .replace(/^_+|_+$/g, '') || ('sub_' + (idx + 1));
-            return {
-                id: s.id || '',
-                name: String(s.name || '').trim(),
-                key: 'sub_' + slug + '_' + (idx + 1),
-                label: `${s.name} (${fm})`,
-                isSubject: true,
-                fullMarks: fm,
-                isOptional: Boolean(s.isOptional),
-            };
-        });
-    }
-
     function getDefaultSubjectsForClass(classId) {
-        if (Array.isArray(state.academicSubjects)) {
-            return getConfiguredSubjectsForClass(classId).map((s) => ({
-                key: s.key,
-                label: s.label,
-                isSubject: true,
-                fullMarks: s.fullMarks,
-                isOptional: s.isOptional,
-            }));
-        }
-        return [];
+        return getCurriculumSubjectsForClassClient(classId).map((s) => ({
+            key: s.key,
+            label: s.label,
+            isSubject: true,
+            fullMarks: s.fullMarks,
+            passMarks: s.passMarks,
+            isOptional: s.isOptional,
+            curriculumId: s.curriculumId,
+        }));
     }
 
     function ensureClassExamRecord(classId) {
-        const fallbackCid = Object.keys(state.classMap || {})[0] || '';
-        const cid = String(classId || fallbackCid).trim();
+        const cid = String(classId || getFirstActiveClassId()).trim();
         const year = String(selectedAdminYear || '২০২৬').trim() || '২০২৬';
         const examName = String(selectedAdminExamName || 'বার্ষিক পরীক্ষা').trim() || 'বার্ষিক পরীক্ষা';
         let ex = getExamForClass(cid, year, examName);
         if (ex) return ex;
-        const className = String(state.classMap?.[cid]?.name || 'নতুন শ্রেণি').trim();
+        const className = String(state.classMap?.[cid]?.name || 'নির্ধারিত শ্রেণি').trim();
         if (!state.results.exams) state.results.exams = {};
         const baseId = `exam_class_${cid}`;
         const examId = !state.results.exams[baseId] ? baseId : `exam_${cid}_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
@@ -4060,7 +4182,7 @@
         const bar = document.getElementById('classSheetTabsBar');
         if (!bar) return;
         const active = getActiveExam();
-        const activeCid = String(active?.classId || selectedAdminClassId || Object.keys(state.classMap || {})[0] || '');
+        const activeCid = String(active?.classId || selectedAdminClassId || '6');
         const entries = Object.entries(state.classMap || {});
         bar.innerHTML = entries.map(([cid, info]) => {
             const ex = getExamForClass(cid);
@@ -4123,10 +4245,12 @@
             && normExamMetaClient(ex.examName, 'বার্ষিক পরীক্ষা') === eKey
         ));
         const curActive = state.results?.exams?.[state.results?.activeExamId];
-        const fallbackCid = (selectedAdminClassId && selectedAdminClassId !== 'auto') ? selectedAdminClassId : (curActive?.classId || Object.keys(state.classMap || {})[0] || '');
-        const targetCid = preferredClassId || fallbackCid;
+        const fallbackCid = (selectedAdminClassId && selectedAdminClassId !== 'auto' && state.classMap?.[selectedAdminClassId])
+            ? selectedAdminClassId
+            : ((curActive?.classId && state.classMap?.[curActive.classId]) ? curActive.classId : getFirstActiveClassId());
+        const targetCid = (preferredClassId && state.classMap?.[preferredClassId]) ? preferredClassId : fallbackCid;
         const chosen = matching.find((ex) => String(ex.classId || '') === String(targetCid) && (ex.rows || []).length > 0)
-            || matching.find((ex) => Array.isArray(ex.rows) && ex.rows.length > 0)
+            || matching.find((ex) => (!ex.classId || Boolean(state.classMap?.[String(ex.classId)])) && Array.isArray(ex.rows) && ex.rows.length > 0)
             || matching.find((ex) => String(ex.classId || '') === String(targetCid))
             || ensureClassExamRecord(targetCid);
         state.results.activeExamId = chosen.id;
@@ -4142,9 +4266,11 @@
         if (!selVal || selVal === '__all__') {
             return { mode: 'all', name: '', fullMarks: 100, isOptional: false };
         }
+        const customName = String(document.getElementById('customSubjectNameInput')?.value || '').trim();
+        const subName = selVal === '__custom__' ? customName : selVal;
         const fm = Number(document.getElementById('singleSubjectFullMarks')?.value) || 100;
         const isOpt = Boolean(document.getElementById('singleSubjectIsOptional')?.checked);
-        return { mode: 'single', name: selVal, fullMarks: fm, isOptional: isOpt };
+        return { mode: 'single', name: subName, fullMarks: fm, isOptional: isOpt };
     }
 
     async function uploadUnifiedResultExcel(droppedFile, inputEl) {
@@ -4175,14 +4301,14 @@
 
         const year = String(selectedAdminYear || '২০২৬').trim() || '২০২৬';
         const examName = String(selectedAdminExamName || 'বার্ষিক পরীক্ষা').trim() || 'বার্ষিক পরীক্ষা';
-        const cid = String(selectedAdminClassId || document.getElementById('examClassSelect')?.value || Object.keys(state.classMap || {})[0] || '').trim();
+        const cid = String(selectedAdminClassId || document.getElementById('examClassSelect')?.value || '6').trim();
         const subCfg = getUnifiedSubjectConfig();
 
         if (subCfg.mode === 'single' && !subCfg.name) {
             if (inp) inp.value = '';
-            setUploadStatus('results', 'অনুগ্রহ করে বিষয় নির্বাচন করুন।', 'error');
-            showToast('বিষয় নির্বাচন করুন।', true);
-            document.getElementById('examSubjectSelect')?.focus();
+            setUploadStatus('results', 'অনুগ্রহ করে বিষয়ের নাম লিখুন।', 'error');
+            showToast('বিষয়ের নাম লিখুন।', true);
+            document.getElementById('customSubjectNameInput')?.focus();
             return;
         }
 
@@ -4190,7 +4316,7 @@
         const examId = existing?.id || '';
         const className = cid === 'auto'
             ? 'সকল শ্রেণি'
-            : String(existing?.className || state.classMap?.[cid]?.name || '').trim();
+            : String(existing?.className || state.classMap?.[cid]?.name || 'ষষ্ঠ').trim();
         const autoPubChecked = Boolean(document.getElementById('autoPublishOnUpload')?.checked);
         const shouldPublish = autoPubChecked ? true : (existing && (existing.rows || []).length > 0 ? existing.published !== false : false);
 
@@ -4498,16 +4624,20 @@
         banner.classList.remove('is-hidden', 'is-live', 'is-draft');
         banner.classList.add(isPub ? 'is-live' : 'is-draft');
         banner.innerHTML = isPub
-            ? `<div><strong><i class="fas fa-globe" aria-hidden="true"></i> প্রকাশিত:</strong> ${esc(clsLabel)} · ${esc(en)} (${esc(y)}) — ওয়েবসাইটে দৃশ্যমান।</div>
-               <button type="button" class="btn btn-outline btn-sm" onclick="toggleExamPublish('${esc(exam.id)}', false)"><i class="fas fa-eye-slash" aria-hidden="true"></i> খসড়া করুন</button>`
-            : `<div><strong><i class="fas fa-lock" aria-hidden="true"></i> খসড়া (অপ্রকাশিত):</strong> ${esc(clsLabel)} · ${esc(en)} (${esc(y)}) — যাচাই শেষে প্রকাশ করুন।</div>
-               <button type="button" class="btn btn-primary btn-sm" onclick="toggleExamPublish('${esc(exam.id)}', true)"><i class="fas fa-bullhorn" aria-hidden="true"></i> প্রকাশ করুন</button>`;
+            ? `<div><strong><i class="fas fa-globe" aria-hidden="true"></i> প্রকাশিত:</strong> ${esc(clsLabel)} · ${esc(en)} (${esc(y)}) — শিক্ষার্থী ও অভিভাবকরা ওয়েবসাইটে ফলাফল দেখতে পাচ্ছে।</div>
+               <button type="button" class="btn btn-outline btn-sm" onclick="toggleExamPublish('${esc(exam.id)}', false)"><i class="fas fa-eye-slash" aria-hidden="true"></i> খসড়া অবস্থায় নিন</button>`
+            : `<div><strong><i class="fas fa-lock" aria-hidden="true"></i> খসড়া (অপ্রকাশিত):</strong> ${esc(clsLabel)} · ${esc(en)} (${esc(y)}) — এখন কেবল অ্যাডমিন দেখতে পাচ্ছেন। যাচাই শেষে প্রকাশ করুন।</div>
+               <button type="button" class="btn btn-primary btn-sm" onclick="toggleExamPublish('${esc(exam.id)}', true)"><i class="fas fa-bullhorn" aria-hidden="true"></i> এখনই প্রকাশ করুন</button>`;
     }
 
     function updateUnifiedUploadTargetLabel() {
         const titleEl = document.getElementById('unifiedUploadTargetTitle');
         const subEl = document.getElementById('unifiedUploadTargetSub');
-        const cid = String(selectedAdminClassId || document.getElementById('examClassSelect')?.value || Object.keys(state.classMap || {})[0] || '');
+        const tplLink = document.getElementById('resultTemplateDownloadLink');
+        const cid = String(selectedAdminClassId || document.getElementById('examClassSelect')?.value || getFirstActiveClassId());
+        if (tplLink) {
+            tplLink.href = '/api/excel/template/results' + (cid && cid !== 'auto' ? ('?classId=' + encodeURIComponent(cid)) : '');
+        }
         const clsText = cid === 'auto'
             ? 'সব শ্রেণি (Excel-এর শ্রেণি কলাম অনুযায়ী)'
             : formatClassLabelClient(state.classMap?.[cid]?.name, cid);
@@ -4523,7 +4653,7 @@
             if (subCfg.mode === 'single') {
                 subEl.textContent = 'এই মোডে এক্সেল ফাইলে "রোল" (ঐচ্ছিক: নাম) এবং ঐ বিষয়ের নম্বর কলাম থাকলেই চলবে — বিদ্যমান শিটে রোল অনুযায়ী নম্বর যুক্ত/আপডেট হবে।';
             } else if (cid === 'auto') {
-                subEl.textContent = 'ফাইলে "শ্রেণি" কলাম থাকতে হবে; এক আপলোডেই সব শ্রেণির আলাদা আলাদা রেজাল্ট শিট তৈরি হয়ে যাবে।';
+                subEl.textContent = 'ফাইলে "শ্রেণি" কলাম থাকতে হবে; এক আপলোডেই নির্ধারিত শ্রেণিসমূহের আলাদা আলাদা রেজাল্ট শিট তৈরি হয়ে যাবে।';
             } else {
                 subEl.textContent = 'এখানে Excel বা CSV ফাইল টেনে আনুন অথবা ডানপাশের বাটনে ক্লিক করে নির্বাচন করুন।';
             }
@@ -4539,8 +4669,19 @@
         // 1. Year select
         const yearSel = document.getElementById('examYearSelect');
         const yearInp = document.getElementById('examYearInput');
+        const centralYears = Array.isArray(state.academicYears)
+            ? state.academicYears
+                .filter((y) => y && y.active !== false)
+                .map((y) => String(y.label || bnNum(y.key || '')).trim())
+                .filter(Boolean)
+            : [];
         const storedYears = Object.values(state.results?.exams || {}).map((e) => String(e.year || '').trim()).filter(Boolean);
-        const yearOptions = Array.from(new Set([...DEFAULT_EXAM_YEARS, ...storedYears]));
+        const yearOptMap = new Map();
+        [...centralYears, ...DEFAULT_EXAM_YEARS, ...storedYears].forEach((y) => {
+            const k = normExamMetaClient(y);
+            if (k && !yearOptMap.has(k)) yearOptMap.set(k, y);
+        });
+        const yearOptions = Array.from(yearOptMap.values()).sort((a, b) => (parseInt(enNum(b), 10) || 0) - (parseInt(enNum(a), 10) || 0));
         if (yearSel) {
             const matchedYear = yearOptions.find((y) => normExamMetaClient(y) === normExamMetaClient(selectedAdminYear));
             yearSel.innerHTML = yearOptions.map((y) => `<option value="${esc(y)}">${esc(y)}</option>`).join('')
@@ -4591,36 +4732,46 @@
             }).join('');
             clsSel.innerHTML = clsOpts + '<option value="auto">সব শ্রেণি (Excel-এ শ্রেণি কলাম অনুযায়ী অটো ভাগ)</option>';
             const validOpt = selectedAdminClassId === 'auto' || Boolean(state.classMap?.[selectedAdminClassId]);
-            if (!validOpt) selectedAdminClassId = String(active?.classId || Object.keys(state.classMap || {})[0] || '');
+            if (!validOpt) selectedAdminClassId = String(active?.classId || getFirstActiveClassId());
             clsSel.value = selectedAdminClassId;
         }
 
-        // 4. Subject select (All subjects OR single subject merge) — STRICTLY from Admin curriculum
+        // 4. Subject select (All subjects OR single subject merge — strictly active curriculum subjects)
         const subSel = document.getElementById('examSubjectSelect');
         const subExtra = document.getElementById('singleSubjectExtras');
+        const customSubWrap = document.getElementById('customSubjectNameWrap');
         if (subSel) {
-            const configuredSubs = getConfiguredSubjectsForClass(selectedAdminClassId);
-            const subOptions = Array.from(new Set(configuredSubs.map((s) => s.name).filter(Boolean)));
+            const targetCidForSubs = selectedAdminClassId === 'auto' ? '' : (selectedAdminClassId || active?.classId || '');
+            const curriculumSubs = getCurriculumSubjectsForClassClient(targetCidForSubs);
+            const activeSheetSubs = (active?.columns || [])
+                .filter((c) => c.isSubject)
+                .map((c) => cleanSubTitle(c.label))
+                .filter(Boolean);
+            const seenSubLower = new Set();
+            const subOptions = [];
+            curriculumSubs.forEach((s) => {
+                const low = s.name.toLowerCase();
+                if (!seenSubLower.has(low)) {
+                    seenSubLower.add(low);
+                    subOptions.push({ name: s.name, fullMarks: s.fullMarks, isOptional: s.isOptional });
+                }
+            });
+            activeSheetSubs.forEach((nm) => {
+                const low = nm.toLowerCase();
+                if (!seenSubLower.has(low)) {
+                    seenSubLower.add(low);
+                    const matchedCol = (active?.columns || []).find((c) => c.isSubject && cleanSubTitle(c.label).toLowerCase() === low);
+                    subOptions.push({ name: nm, fullMarks: Number(matchedCol?.fullMarks) || 100, isOptional: Boolean(matchedCol?.isOptional) });
+                }
+            });
             subSel.innerHTML = '<option value="__all__">সকল বিষয় (পূর্ণ রেজাল্ট শিট)</option>'
-                + subOptions.map((s) => {
-                    const matched = configuredSubs.find((x) => x.name === s);
-                    const fmTxt = matched ? ` — ${bnNum(matched.fullMarks)}` : '';
-                    return `<option value="${esc(s)}">${esc(s + fmTxt)} (একক বিষয়)</option>`;
-                }).join('');
-            if (selectedAdminSubject !== '__all__' && !subOptions.includes(selectedAdminSubject)) {
+                + subOptions.map((s) => `<option value="${esc(s.name)}" data-fm="${esc(s.fullMarks)}" data-opt="${s.isOptional ? '1' : '0'}">${esc(s.name)} (${bnNum(s.fullMarks)})</option>`).join('');
+            if (selectedAdminSubject !== '__all__' && !subOptions.some((s) => s.name === selectedAdminSubject)) {
                 selectedAdminSubject = '__all__';
             }
             subSel.value = selectedAdminSubject;
             if (subExtra) subExtra.classList.toggle('is-hidden', selectedAdminSubject === '__all__');
-            if (selectedAdminSubject !== '__all__') {
-                const matchedCfg = configuredSubs.find((s) => s.name === selectedAdminSubject);
-                if (matchedCfg) {
-                    const fmInp = document.getElementById('singleSubjectFullMarks');
-                    const optChk = document.getElementById('singleSubjectIsOptional');
-                    if (fmInp) fmInp.value = matchedCfg.fullMarks;
-                    if (optChk) optChk.checked = Boolean(matchedCfg.isOptional);
-                }
-            }
+            if (customSubWrap) customSubWrap.classList.add('is-hidden');
         }
 
         updateUnifiedUploadTargetLabel();
@@ -4632,6 +4783,7 @@
             const eKey = normExamMetaClient(selectedAdminExamName, 'বার্ষিক পরীক্ষা');
             const ctxExams = Object.values(state.results?.exams || {}).filter((ex) => (
                 Array.isArray(ex.rows) && ex.rows.length > 0
+                && (!ex.classId || Boolean(state.classMap?.[String(ex.classId)]))
                 && normExamMetaClient(ex.year, '২০২৬') === yKey
                 && normExamMetaClient(ex.examName, 'বার্ষিক পরীক্ষা') === eKey
             ));
@@ -4646,16 +4798,19 @@
             }
         }
 
-        document.getElementById('examPassPercent').value = active?.passPercent || 33;
-        document.getElementById('examMaxPromoteFail').value = String(active?.maxPromoteFail ?? 0);
-        document.getElementById('examPromoLabel').value = active?.promotionLabel || 'বিশেষ বিবেচনায় প্রমোটেড';
+        const passEl = document.getElementById('examPassPercent');
+        if (passEl) passEl.value = active?.passPercent || 33;
+        const maxPromoEl = document.getElementById('examMaxPromoteFail');
+        if (maxPromoEl) maxPromoEl.value = String(active?.maxPromoteFail ?? 0);
+        const promoLabelEl = document.getElementById('examPromoLabel');
+        if (promoLabelEl) promoLabelEl.value = active?.promotionLabel || 'বিশেষ বিবেচনায় প্রমোটেড';
     }
 
     function onExamClassSelectChange() {
         const clsSel = document.getElementById('examClassSelect');
         if (!clsSel) return;
-        selectedAdminClassId = clsSel.value || Object.keys(state.classMap || {})[0] || '';
-        if (selectedAdminClassId && selectedAdminClassId !== 'auto') {
+        selectedAdminClassId = clsSel.value || getFirstActiveClassId();
+        if (selectedAdminClassId !== 'auto') {
             const ex = ensureClassExamRecord(selectedAdminClassId);
             state.results.activeExamId = ex.id;
             selectedInlineMarksheetRowId = '';
@@ -4666,18 +4821,22 @@
     function onExamSubjectSelectChange() {
         const subSel = document.getElementById('examSubjectSelect');
         const subExtra = document.getElementById('singleSubjectExtras');
+        const customSubWrap = document.getElementById('customSubjectNameWrap');
         if (!subSel) return;
         selectedAdminSubject = subSel.value || '__all__';
         if (subExtra) subExtra.classList.toggle('is-hidden', selectedAdminSubject === '__all__');
+        if (customSubWrap) customSubWrap.classList.add('is-hidden');
         if (selectedAdminSubject !== '__all__') {
-            const configuredSubs = getConfiguredSubjectsForClass(selectedAdminClassId);
-            const matchedCfg = configuredSubs.find((s) => s.name === selectedAdminSubject);
+            const active = getActiveExam();
+            const optEl = subSel.options[subSel.selectedIndex];
+            const matchedCol = (active?.columns || []).find((c) => c.isSubject && cleanSubTitle(c.label) === selectedAdminSubject);
+            const curMatch = resolveCurriculumSubjectMatchClient(active?.classId || selectedAdminClassId, selectedAdminSubject);
             const fmInp = document.getElementById('singleSubjectFullMarks');
             const optChk = document.getElementById('singleSubjectIsOptional');
-            if (matchedCfg) {
-                if (fmInp) fmInp.value = Number(matchedCfg.fullMarks) || 100;
-                if (optChk) optChk.checked = Boolean(matchedCfg.isOptional);
-            }
+            const fmVal = Number(matchedCol?.fullMarks) || Number(curMatch?.fullMarks) || Number(optEl?.getAttribute('data-fm')) || 100;
+            const optVal = matchedCol ? Boolean(matchedCol.isOptional) : (curMatch ? Boolean(curMatch.isOptional) : optEl?.getAttribute('data-opt') === '1');
+            if (fmInp) fmInp.value = fmVal;
+            if (optChk) optChk.checked = optVal;
         }
         updateUnifiedUploadTargetLabel();
     }
@@ -4740,9 +4899,12 @@
 
     function updatePromoConfig() {
         const exam = getActiveExam();
-        exam.passPercent = Number(document.getElementById('examPassPercent').value) || 33;
-        exam.maxPromoteFail = Number(document.getElementById('examMaxPromoteFail').value) || 0;
-        exam.promotionLabel = document.getElementById('examPromoLabel').value || 'বিশেষ বিবেচনায় প্রমোটেড';
+        const passEl = document.getElementById('examPassPercent');
+        const maxPromoEl = document.getElementById('examMaxPromoteFail');
+        const promoLabelEl = document.getElementById('examPromoLabel');
+        if (passEl) exam.passPercent = Number(passEl.value) || 33;
+        if (maxPromoEl) exam.maxPromoteFail = Number(maxPromoEl.value) || 0;
+        if (promoLabelEl) exam.promotionLabel = promoLabelEl.value || 'বিশেষ বিবেচনায় প্রমোটেড';
         markDirty('results', true);
         renderClassResultUploadGrid();
         renderResultsTableAndStats();
@@ -4777,24 +4939,10 @@
         renderResultsTableAndStats();
     }
 
-    function renderCurriculumSubjectDropdownOptions(exam) {
-        const cid = exam?.classId || selectedAdminClassId || Object.keys(state.classMap || {})[0] || '';
-        const subs = getConfiguredSubjectsForClass(cid);
-        if (!subs.length) {
-            return '<option value="">-- কারিকুলামে বিষয় নির্ধারিত নেই --</option>';
-        }
-        return '<option value="">-- কারিকুলাম থেকে বিষয় বাছাই করুন --</option>'
-            + subs.map((s) => `<option value="${esc(s.id || s.name)}" data-name="${esc(s.name)}" data-fm="${Number(s.fullMarks) || 100}" data-opt="${s.isOptional ? '1' : '0'}">${esc(s.name)} (পূর্ণমান: ${bnNum(Number(s.fullMarks) || 100)}${s.isOptional ? ', ৪র্থ' : ''})</option>`).join('');
-    }
-
     function renderResultSubjectsAndMapping() {
         const exam = getActiveExam();
         const subGridEl = document.getElementById('resultsSubjectsGrid');
         const mapGridEl = document.getElementById('resultsMappingGrid');
-        const advSubSel = document.getElementById('advNewSubSelect');
-        if (advSubSel) {
-            advSubSel.innerHTML = renderCurriculumSubjectDropdownOptions(exam);
-        }
 
         if (subGridEl) {
             const subCols = exam.columns
@@ -4803,13 +4951,15 @@
             subGridEl.innerHTML = subCols.length
                 ? subCols.map(({ col, idx }) => `
                     <div class="subject-mark-item">
-                        <span style="font-weight:700; font-size:0.84rem; color:#14532d;">${esc(cleanSubTitle(col.label))}</span>
-                        <span style="font-size:0.78rem; color:#475569; background:#f1f5f3; padding:2px 7px; border-radius:6px;">পূর্ণমান: ${bnNum(Number(col.fullMarks) || 100)}</span>
-                        ${col.isOptional ? '<span style="font-size:0.72rem; font-weight:700; color:#854d0e; background:#fef9c3; border:1px solid #fde047; padding:1px 6px; border-radius:5px;">৪র্থ</span>' : ''}
+                        <input type="text" class="sub-name-input" value="${esc(cleanSubTitle(col.label))}" readonly title="আপলোড করা কলাম হেডিং থেকে বিষয়ের নাম সংশোধন করুন" aria-label="${esc(col.label)} বিষয় নাম">
+                        <input type="number" min="5" max="500" value="${Number(col.fullMarks) || 100}" readonly title="আপলোড করা কলাম হেডিং থেকে পূর্ণমান সংশোধন করুন" aria-label="${esc(col.label)} পূর্ণমান">
+                        <label style="display:inline-flex; align-items:center; gap:3px; font-size:0.74rem; color:#475569; cursor:pointer; margin-left:2px; white-space:nowrap;" title="৪র্থ / ঐচ্ছিক বিষয় হিসেবে চিহ্নিত করুন">
+                            <input type="checkbox" ${col.isOptional ? 'checked' : ''} onchange="toggleResultColOptional(${idx}, this.checked)"> ৪র্থ
+                        </label>
                         <button type="button" class="subject-del-btn" onclick="removeResultSubjectCol(${idx})" title="বিষয়টি সরান" aria-label="${esc(col.label)} সরান">&times;</button>
                     </div>
                 `).join('')
-                : '<p style="font-size:0.84rem; color:var(--muted);">কোনো বিষয়ের কলাম পাওয়া যায়নি। নিচের ড্রপডাউন থেকে কারিকুলামের বিষয় যোগ করুন।</p>';
+                : '<p style="font-size:0.84rem; color:var(--muted);">কোনো বিষয়ের কলাম পাওয়া যায়নি। নিচ থেকে নতুন বিষয় যোগ করুন।</p>';
         }
 
         if (mapGridEl) {
@@ -4823,6 +4973,90 @@
                 </div>
             `).join('');
         }
+        populateCurriculumSubSelectElement('advNewSubName', 'advNewSubFm', 'advNewSubOpt', exam);
+    }
+
+    function buildCurriculumAddOptionsHtml(exam) {
+        const curSubs = getCurriculumSubjectsForClassClient(exam?.classId || selectedAdminClassId);
+        const existingTitles = new Set((exam?.columns || []).filter((c) => c.isSubject).map((c) => normalizeSubCanonicalClient(cleanSubTitle(c.label))));
+        const pendingSubs = curSubs.filter((s) => !existingTitles.has(normalizeSubCanonicalClient(s.name)));
+        if (!curSubs.length) {
+            return '<option value="">-- এই শ্রেণিতে কোনো সক্রিয় বিষয় নেই --</option>';
+        }
+        if (!pendingSubs.length) {
+            return '<option value="">-- নির্ধারিত সব বিষয় শিটে যুক্ত আছে --</option>';
+        }
+        return '<option value="">-- নির্ধারিত বিষয় নির্বাচন করুন --</option>'
+            + pendingSubs.map((s) => `<option value="${esc(s.name)}" data-fm="${esc(s.fullMarks)}" data-pm="${esc(s.passMarks)}" data-opt="${s.isOptional ? '1' : '0'}" data-curid="${esc(s.curriculumId)}">${esc(s.name)} (${bnNum(s.fullMarks)} · পাশ: ${bnNum(s.passMarks)})</option>`).join('');
+    }
+
+    function onCurriculumSubjectSelectPick(selEl, fmId, optId) {
+        if (!selEl) return;
+        const opt = selEl.options[selEl.selectedIndex];
+        const fmEl = fmId ? document.getElementById(fmId) : null;
+        const optEl = optId ? document.getElementById(optId) : null;
+        if (opt && opt.value) {
+            if (fmEl) fmEl.value = Number(opt.getAttribute('data-fm')) || 100;
+            if (optEl) optEl.checked = opt.getAttribute('data-opt') === '1';
+        }
+    }
+
+    function populateCurriculumSubSelectElement(selectId, fmId, optId, examObj) {
+        const sel = document.getElementById(selectId);
+        if (!sel) return;
+        const exam = examObj || getActiveExam();
+        sel.innerHTML = buildCurriculumAddOptionsHtml(exam);
+        if (sel.options.length > 1) {
+            sel.selectedIndex = 1;
+            onCurriculumSubjectSelectPick(sel, fmId, optId);
+        }
+    }
+
+    function syncActiveSheetFromCurriculum() {
+        const exam = getActiveExam();
+        if (!exam) return;
+        const curSubs = getCurriculumSubjectsForClassClient(exam.classId);
+        if (!curSubs.length) {
+            showToast('এই শ্রেণির জন্য বিষয় ও শ্রেণি ব্যবস্থাপনায় কোনো সক্রিয় বিষয় নির্ধারিত নেই।', true);
+            return;
+        }
+        const nonSubjectCols = (exam.columns || []).filter((c) => !c.isSubject);
+        const existingSubCols = (exam.columns || []).filter((c) => c.isSubject);
+        const nextSubCols = [];
+        curSubs.forEach((cs) => {
+            const targetNorm = normalizeSubCanonicalClient(cs.name);
+            const matchedOld = existingSubCols.find((oc) => normalizeSubCanonicalClient(cleanSubTitle(oc.label)) === targetNorm);
+            if (matchedOld) {
+                nextSubCols.push({
+                    ...matchedOld,
+                    label: cs.label,
+                    fullMarks: cs.fullMarks,
+                    passMarks: cs.passMarks,
+                    isOptional: cs.isOptional,
+                    curriculumId: cs.curriculumId,
+                });
+            } else {
+                nextSubCols.push({
+                    key: cs.key,
+                    label: cs.label,
+                    isSubject: true,
+                    fullMarks: cs.fullMarks,
+                    passMarks: cs.passMarks,
+                    isOptional: cs.isOptional,
+                    curriculumId: cs.curriculumId,
+                });
+                (exam.rows || []).forEach((r) => {
+                    if (r[cs.key] === undefined) r[cs.key] = '';
+                });
+            }
+        });
+        exam.columns = [...nonSubjectCols, ...nextSubCols];
+        if (!nextSubCols.some((c) => c.key === selectedQuickSubjectKey)) {
+            selectedQuickSubjectKey = nextSubCols[0]?.key || '';
+        }
+        markDirty('results', true);
+        renderResultsSection();
+        showToast(`${formatClassLabelClient(exam.className, exam.classId)}-এর ${bnNum(nextSubCols.length)}টি বিষয় ও পূর্ণমান পাঠ্যক্রম থেকে সিঙ্ক হয়েছে।`);
     }
 
     function formatSubjectColLabelClient(baseTitle, fullMarks, isOptional) {
@@ -5123,20 +5357,22 @@
         showToast(`${clsLabel}: ${bnNum(addedCount)} জন নতুন শিক্ষার্থী যুক্ত হয়েছে — এবার নম্বর লিখে সংরক্ষণ করুন।`);
     }
 
-    function addCurriculumSubjectColumn(selectId) {
-        const sel = document.getElementById(selectId);
-        const opt = sel && sel.options ? sel.options[sel.selectedIndex] : null;
-        if (!sel || !sel.value || !opt) {
-            showToast('কারিকুলাম থেকে একটি বিষয় নির্বাচন করুন।', true);
-            sel?.focus();
+    function addSubjectColumnFromInputs(nameId, fmId, optId) {
+        const nameEl = document.getElementById(nameId);
+        const fmEl = document.getElementById(fmId);
+        const optEl = document.getElementById(optId);
+        const rawName = String(nameEl?.value || '').trim();
+        if (!rawName) {
+            showToast('তালিকা থেকে একটি নির্ধারিত বিষয় নির্বাচন করুন।', true);
+            nameEl?.focus();
             return;
         }
-        const rawName = String(opt.getAttribute('data-name') || opt.textContent || '').trim();
-        const parsedFm = parseFloat(enNum(String(opt.getAttribute('data-fm') || '100')));
-        const fm = (!Number.isNaN(parsedFm) && parsedFm >= 5 && parsedFm <= 500) ? parsedFm : 100;
-        const isOpt = opt.getAttribute('data-opt') === '1';
-        const cleanTitle = rawName.replace(/\s*\([^)]*\)/g, '').trim() || rawName;
         const exam = getActiveExam();
+        const curMatch = resolveCurriculumSubjectMatchClient(exam?.classId || selectedAdminClassId, rawName);
+        const parsedFm = parseFloat(enNum(String(fmEl?.value || curMatch?.fullMarks || '100')));
+        const fm = (!Number.isNaN(parsedFm) && parsedFm >= 5 && parsedFm <= 500) ? parsedFm : 100;
+        const isOpt = Boolean(optEl?.checked);
+        const cleanTitle = rawName.replace(/\s*\([^)]*\)/g, '').trim() || rawName;
         const existing = (exam.columns || []).find((c) => c.isSubject && cleanSubTitle(c.label).toLowerCase() === cleanTitle.toLowerCase());
         if (existing) {
             selectedQuickSubjectKey = existing.key;
@@ -5144,16 +5380,22 @@
             renderResultsSection();
             return;
         }
-        const newKey = `sub_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+        const newKey = curMatch?.key && !(exam.columns || []).some((c) => c.key === curMatch.key)
+            ? curMatch.key
+            : `sub_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
         exam.columns.push({
             key: newKey,
             label: formatSubjectColLabelClient(cleanTitle, fm, isOpt),
             isSubject: true,
             fullMarks: fm,
+            passMarks: curMatch?.passMarks || Math.ceil((fm * (Number(exam.passPercent) || 33)) / 100),
             isOptional: isOpt,
+            curriculumId: curMatch?.curriculumId || '',
         });
         (exam.rows || []).forEach((r) => { r[newKey] = ''; });
         selectedQuickSubjectKey = newKey;
+        if (nameEl) nameEl.value = '';
+        if (optEl) optEl.checked = false;
         markDirty('results', true);
         renderResultsSection();
         showToast(`"${cleanTitle}" (${bnNum(fm)}) বিষয়টি যোগ করা হয়েছে।`);
@@ -5391,7 +5633,7 @@
         const sel = document.getElementById('resultsTableClassSelect');
         if (!sel) return;
         const active = getActiveExam();
-        const activeCid = String(active?.classId || Object.keys(state.classMap || {})[0] || '');
+        const activeCid = String(active?.classId || '6');
         const entries = Object.entries(state.classMap || {});
         sel.innerHTML = entries.map(([cid, info]) => {
             const ex = getExamForClass(cid);
@@ -5445,9 +5687,9 @@
 
         document.getElementById('resultStatsBar').innerHTML = `
             <div class="stat-box"><div class="stat-box-label">মোট শিক্ষার্থী</div><div class="stat-box-val">${bnNum(s.total)}</div></div>
-            <div class="stat-box"><div class="stat-box-label">উত্তীর্ণ</div><div class="stat-box-val" style="color:#15803d;">${bnNum(s.passed)}</div></div>
-            <div class="stat-box"><div class="stat-box-label">প্রমোটেড</div><div class="stat-box-val" style="color:#b45309;">${bnNum(s.promoted)}</div></div>
-            <div class="stat-box"><div class="stat-box-label">অকৃতকার্য</div><div class="stat-box-val" style="color:#b91c1c;">${bnNum(s.failed)}</div></div>
+            <div class="stat-box"><div class="stat-box-label">উত্তীর্ণ (Passed)</div><div class="stat-box-val" style="color:#15803d;">${bnNum(s.passed)}</div></div>
+            <div class="stat-box"><div class="stat-box-label">প্রমোটেড (Promoted)</div><div class="stat-box-val" style="color:#b45309;">${bnNum(s.promoted)}</div></div>
+            <div class="stat-box"><div class="stat-box-label">অকৃতকার্য (Failed)</div><div class="stat-box-val" style="color:#b91c1c;">${bnNum(s.failed)}</div></div>
             <div class="stat-box"><div class="stat-box-label">পাসের হার</div><div class="stat-box-val">${bnNum(s.passRate)}%</div></div>
         `;
         return computed;
@@ -5458,10 +5700,10 @@
         renderResultsTable();
     }
 
-    function computeQuickBadgeInfo(rawVal, fm, passPercent) {
+    function computeQuickBadgeInfo(rawVal, fm, passPercent, customPassMarks = 0) {
         const trimmed = String(rawVal ?? '').trim();
         if (!trimmed) return { text: 'ফাঁকা', cls: 'is-empty', isAbs: false };
-        const res = evalSinglePaperClient(trimmed, fm, passPercent);
+        const res = evalSinglePaperClient(trimmed, fm, passPercent, customPassMarks);
         if (res.isAbsent) return { text: 'Abs (F)', cls: 'is-fail', isAbs: true };
         const [grade, gp] = getGradeClient(res.mark, fm, res.isFail);
         return {
@@ -5476,13 +5718,13 @@
         renderResultsTable();
     }
 
-    function onQuickMarkInput(el, rowIdx, colKey, fm) {
+    function onQuickMarkInput(el, rowIdx, colKey, fm, customPm = 0) {
         const exam = getActiveExam();
         if (!exam || !exam.rows?.[rowIdx]) return;
         exam.rows[rowIdx][colKey] = el.value;
         markDirty('results', true);
         const passPercent = Number(exam.passPercent) > 0 ? Number(exam.passPercent) : 33;
-        const info = computeQuickBadgeInfo(el.value, fm, passPercent);
+        const info = computeQuickBadgeInfo(el.value, fm, passPercent, customPm);
         const badge = document.getElementById(`quickGrade_${rowIdx}`);
         if (badge) {
             badge.textContent = info.text;
@@ -5512,7 +5754,7 @@
         }
     }
 
-    function toggleQuickMarkAbsent(rowIdx, colKey, fm, qIdx) {
+    function toggleQuickMarkAbsent(rowIdx, colKey, fm, qIdx, customPm = 0) {
         const exam = getActiveExam();
         if (!exam || !exam.rows?.[rowIdx]) return;
         const cur = String(exam.rows[rowIdx][colKey] ?? '').trim().toUpperCase();
@@ -5522,7 +5764,7 @@
         if (inp) inp.value = nextVal;
         markDirty('results', true);
         const passPercent = Number(exam.passPercent) > 0 ? Number(exam.passPercent) : 33;
-        const info = computeQuickBadgeInfo(nextVal, fm, passPercent);
+        const info = computeQuickBadgeInfo(nextVal, fm, passPercent, customPm);
         const badge = document.getElementById(`quickGrade_${rowIdx}`);
         if (badge) {
             badge.textContent = info.text;
@@ -5570,19 +5812,23 @@
                 container.innerHTML = `
                     <div class="empty-state">
                         <i class="fas fa-book-open" aria-hidden="true"></i>
-                        <p>দ্রুত নম্বর এন্ট্রির জন্য কমপক্ষে একটি বিষয় যোগ করুন।</p>
+                        <p>দ্রুত নম্বর এন্ট্রির জন্য নির্ধারিত তালিকা থেকে বিষয় যোগ করুন।</p>
                         <div class="quick-entry-subadd" style="justify-content:center; margin-top:12px;">
-                            <select id="quickEmptySubSelect" style="min-width:220px;">${renderCurriculumSubjectDropdownOptions(exam)}</select>
-                            <button type="button" class="btn btn-primary btn-sm" onclick="addCurriculumSubjectColumn('quickEmptySubSelect')"><i class="fas fa-plus" aria-hidden="true"></i> বিষয় যোগ করুন</button>
+                            <select id="quickEmptySubName" onchange="onCurriculumSubjectSelectPick(this, 'quickEmptySubFm', 'quickEmptySubOpt')" style="min-width:190px;"></select>
+                            <input type="number" id="quickEmptySubFm" value="100" min="5" max="500" style="width:90px;" readonly>
+                            <label style="display:inline-flex; align-items:center; gap:4px; font-size:0.8rem;"><input type="checkbox" id="quickEmptySubOpt"> ৪র্থ বিষয়</label>
+                            <button type="button" class="btn btn-primary btn-sm" onclick="addSubjectColumnFromInputs('quickEmptySubName','quickEmptySubFm','quickEmptySubOpt')"><i class="fas fa-plus" aria-hidden="true"></i> বিষয় যোগ করুন</button>
                         </div>
                     </div>
                 `;
+                populateCurriculumSubSelectElement('quickEmptySubName', 'quickEmptySubFm', 'quickEmptySubOpt', exam);
                 return;
             }
             const activeSub = subCols.find((c) => c.key === selectedQuickSubjectKey) || subCols[0];
             selectedQuickSubjectKey = activeSub.key;
             const fm = Number(activeSub.fullMarks) > 0 ? Number(activeSub.fullMarks) : 100;
             const passPercent = Number(exam.passPercent) > 0 ? Number(exam.passPercent) : 33;
+            const customPm = getColEffectivePassMarksClient(activeSub, exam.classId);
             const indexed = computed.evaluatedRows
                 .map((ev, idx) => ({ ev, idx }))
                 .filter(({ ev }) => matchesFilter(ev));
@@ -5597,8 +5843,12 @@
                             </select>
                         </div>
                         <div class="quick-entry-subadd">
-                            <select id="quickNewSubSelect" style="min-width:205px;">${renderCurriculumSubjectDropdownOptions(exam)}</select>
-                            <button type="button" class="btn btn-outline btn-sm" onclick="addCurriculumSubjectColumn('quickNewSubSelect')"><i class="fas fa-plus" aria-hidden="true"></i> যোগ</button>
+                            <select id="quickNewSubName" onchange="onCurriculumSubjectSelectPick(this, 'quickNewSubFm', 'quickNewSubOpt')" style="width:185px;"></select>
+                            <input type="number" id="quickNewSubFm" value="100" min="5" max="500" style="width:78px;" title="পাঠ্যক্রম নির্ধারিত পূর্ণমান" readonly>
+                            <label style="display:inline-flex; align-items:center; gap:4px; font-size:0.78rem; color:#475569; cursor:pointer; white-space:nowrap;">
+                                <input type="checkbox" id="quickNewSubOpt"> ৪র্থ
+                            </label>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="addSubjectColumnFromInputs('quickNewSubName','quickNewSubFm','quickNewSubOpt')"><i class="fas fa-plus" aria-hidden="true"></i> যোগ</button>
                         </div>
                     </div>
                     <div style="font-size:0.79rem; color:var(--muted);">
@@ -5612,7 +5862,7 @@
                                 <tr>
                                     <th style="width:70px;">রোল</th>
                                     <th style="text-align:left;">শিক্ষার্থীর নাম</th>
-                                    <th>প্রাপ্ত নম্বর (পূর্ণমান: ${bnNum(fm)})</th>
+                                    <th>প্রাপ্ত নম্বর (পূর্ণমান: ${bnNum(fm)}${customPm > 0 ? ' · পাশ: ' + bnNum(customPm) : ''})</th>
                                     <th>অনুপস্থিত</th>
                                     <th>তাৎক্ষণিক গ্রেড</th>
                                 </tr>
@@ -5620,16 +5870,16 @@
                             <tbody>
                                 ${indexed.map(({ ev, idx }, qIdx) => {
                                     const curVal = exam.rows[idx]?.[activeSub.key] ?? '';
-                                    const info = computeQuickBadgeInfo(curVal, fm, passPercent);
+                                    const info = computeQuickBadgeInfo(curVal, fm, passPercent, customPm);
                                     return `
                                         <tr>
                                             <td style="font-weight:700; font-variant-numeric:tabular-nums;">${bnNum(ev.roll)}</td>
                                             <td style="text-align:left; font-weight:600;">${esc(ev.displayName || ev.name || '—')}</td>
                                             <td>
-                                                <input type="text" inputmode="decimal" class="quick-mark-input" data-quick-idx="${qIdx}" value="${esc(curVal)}" placeholder="নম্বর..." oninput="onQuickMarkInput(this, ${idx}, '${esc(activeSub.key)}', ${fm})" onkeydown="onQuickMarkKeyDown(event, ${qIdx})" aria-label="${esc(ev.name || ev.roll)} নম্বর">
+                                                <input type="text" inputmode="decimal" class="quick-mark-input" data-quick-idx="${qIdx}" value="${esc(curVal)}" placeholder="নম্বর..." oninput="onQuickMarkInput(this, ${idx}, '${esc(activeSub.key)}', ${fm}, ${customPm})" onkeydown="onQuickMarkKeyDown(event, ${qIdx})" aria-label="${esc(ev.name || ev.roll)} নম্বর">
                                             </td>
                                             <td>
-                                                <button type="button" id="quickAbsBtn_${idx}" class="quick-abs-btn ${info.isAbs ? 'is-active' : ''}" onclick="toggleQuickMarkAbsent(${idx}, '${esc(activeSub.key)}', ${fm}, ${qIdx})">A (অনু.)</button>
+                                                <button type="button" id="quickAbsBtn_${idx}" class="quick-abs-btn ${info.isAbs ? 'is-active' : ''}" onclick="toggleQuickMarkAbsent(${idx}, '${esc(activeSub.key)}', ${fm}, ${qIdx}, ${customPm})">A (অনু.)</button>
                                             </td>
                                             <td>
                                                 <span id="quickGrade_${idx}" class="quick-grade-badge ${info.cls}">${esc(info.text)}</span>
@@ -5649,6 +5899,7 @@
                     </div>
                 ` : `<div class="empty-state"><i class="fas fa-filter" aria-hidden="true"></i><p>নির্বাচিত ফিল্টার অনুযায়ী কোনো শিক্ষার্থী পাওয়া যায়নি।</p></div>`}
             `;
+            populateCurriculumSubSelectElement('quickNewSubName', 'quickNewSubFm', 'quickNewSubOpt', exam);
             return;
         }
 
@@ -5716,11 +5967,11 @@
                             </thead>
                             <tbody>
                                 ${selectedEv.subjects.map((sub, i) => `
-                                    <tr style="${sub.isOptional ? 'background:#fffdf5;' : ''}">
+                                    <tr style="${sub.isOptional ? 'background:#fefce8;' : ''}">
                                         <td>${bnNum(i + 1)}</td>
                                         <td style="text-align:left; font-weight:600;">
                                             ${esc(sub.name)}
-                                            ${sub.isOptional ? '<span style="margin-left:5px; font-size:0.78rem; font-weight:600; color:#854d0e;">(৪র্থ বিষয়)</span>' : ''}
+                                            ${sub.isOptional ? '<span style="display:inline-block; margin-left:5px; padding:1px 6px; font-size:0.75rem; font-weight:700; border-radius:4px; background:#fef08a; color:#854d0e; border:1px solid #facc15;">৪র্থ বিষয়</span>' : ''}
                                         </td>
                                         <td>${bnNum(sub.fullMarks)}</td>
                                         <td style="font-weight:700;">${esc(sub.obtained)}</td>
@@ -5755,10 +6006,10 @@
             const buildMeritSectionHtml = (sectionTitle, list, isScienceSec) => {
                 if (!list.length) return '';
                 return `
-                    <div style="margin-bottom:18px;">
-                        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px; padding-bottom:6px; border-bottom:2px solid ${isScienceSec ? '#1e3a8a' : '#14532d'};">
-                            <strong style="color:${isScienceSec ? '#1e3a8a' : 'var(--brand)'}; font-size:0.94rem;">${esc(sectionTitle)}</strong>
-                            <span style="font-size:0.83rem; color:var(--muted);">মোট ${bnNum(list.length)} জন</span>
+                    <div style="margin-bottom:16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; padding:8px 12px; border:1px solid ${isScienceSec ? '#bfdbfe' : 'var(--border)'}; border-radius:9px; background:${isScienceSec ? '#eff6ff' : 'var(--surface-subtle)'};">
+                            <strong style="color:${isScienceSec ? '#1e3a8a' : 'var(--brand)'}; font-size:0.92rem;"><i class="fas ${isScienceSec ? 'fa-atom' : 'fa-trophy'}" aria-hidden="true"></i> ${esc(sectionTitle)}</strong>
+                            <span style="font-size:0.84rem; color:var(--muted);">মোট ${bnNum(list.length)} জন</span>
                         </div>
                         <div class="table-wrap">
                             <table class="sheet-table">
@@ -5767,13 +6018,13 @@
                                         <th>মেধাক্রম</th>
                                         <th>রোল</th>
                                         <th style="text-align:left;">শিক্ষার্থীর নাম</th>
-                                        <th>প্রাপ্ত নম্বর</th>
+                                        <th>মোট প্রাপ্ত নম্বর</th>
                                         <th>পূর্ণমান</th>
                                         <th>শতকরা (%)</th>
                                         <th>GPA</th>
-                                        <th>ফেল</th>
+                                        <th>ফেল বিষয়</th>
                                         <th>ফলাফল</th>
-                                        <th>ডকুমেন্ট</th>
+                                        <th>ডকুমেন্ট ও প্রিন্ট</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -5796,17 +6047,10 @@
                                                 <td>${bnNum(m.failCount)}</td>
                                                 <td class="${statusClass}">${esc(m.statusBn)}</td>
                                                 <td style="white-space:nowrap;">
-                                                    <div style="display:inline-flex; align-items:center; gap:5px;">
-                                                        <button type="button" class="btn btn-outline btn-sm" onclick="openInDocStudio('results', ${safeIdx}, 'marksheet')">মার্কশিট</button>
-                                                        <details class="row-doc-menu">
-                                                            <summary class="btn btn-outline btn-sm">ডকুমেন্ট ▾</summary>
-                                                            <div class="studio-menu-list">
-                                                                <button type="button" class="studio-menu-item" onclick="openInDocStudio('results', ${safeIdx}, 'idcard')">আইডি কার্ড</button>
-                                                                <button type="button" class="studio-menu-item" onclick="openInDocStudio('results', ${safeIdx}, 'attestation')">প্রত্যায়ন পত্র</button>
-                                                                <button type="button" class="studio-menu-item" onclick="openInDocStudio('results', ${safeIdx}, 'testimonial')">প্রশংসা পত্র</button>
-                                                            </div>
-                                                        </details>
-                                                    </div>
+                                                    <button type="button" class="btn btn-outline btn-sm" onclick="openInDocStudio('results', ${safeIdx}, 'marksheet')">মার্কশিট</button>
+                                                    <button type="button" class="btn btn-outline btn-sm" onclick="openInDocStudio('results', ${safeIdx}, 'idcard')">আইডি</button>
+                                                    <button type="button" class="btn btn-outline btn-sm" onclick="openInDocStudio('results', ${safeIdx}, 'attestation')">প্রত্যায়ন</button>
+                                                    <button type="button" class="btn btn-outline btn-sm" onclick="openInDocStudio('results', ${safeIdx}, 'testimonial')">প্রশংসা</button>
                                                 </td>
                                             </tr>
                                         `;
@@ -5844,8 +6088,12 @@
             <div class="editor-sub-bar">
                 <div class="quick-entry-subadd">
                     <strong style="font-size:0.82rem; color:var(--brand); margin-right:4px;"><i class="fas fa-plus-circle" aria-hidden="true"></i> শিটে বিষয় যোগ:</strong>
-                    <select id="editorNewSubSelect" style="min-width:220px;">${renderCurriculumSubjectDropdownOptions(exam)}</select>
-                    <button type="button" class="btn btn-outline btn-sm" onclick="addCurriculumSubjectColumn('editorNewSubSelect')"><i class="fas fa-plus" aria-hidden="true"></i> বিষয় যোগ</button>
+                    <select id="editorNewSubName" onchange="onCurriculumSubjectSelectPick(this, 'editorNewSubFm', 'editorNewSubOpt')" style="width:195px;"></select>
+                    <input type="number" id="editorNewSubFm" value="100" min="5" max="500" style="width:78px;" title="পাঠ্যক্রম নির্ধারিত পূর্ণমান" aria-label="নতুন বিষয়ের পূর্ণমান" readonly>
+                    <label style="display:inline-flex; align-items:center; gap:4px; font-size:0.78rem; color:#475569; cursor:pointer; white-space:nowrap;">
+                        <input type="checkbox" id="editorNewSubOpt"> ৪র্থ বিষয়
+                    </label>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="addSubjectColumnFromInputs('editorNewSubName','editorNewSubFm','editorNewSubOpt')"><i class="fas fa-plus" aria-hidden="true"></i> বিষয় যোগ</button>
                 </div>
                 <div style="font-size:0.78rem; color:var(--muted);">
                     <i class="fas fa-keyboard" aria-hidden="true"></i> এক্সেলের মতো <strong>Enter</strong> / <strong>তীর চিহ্ন (↑↓←→)</strong> বা <strong>Tab</strong> দিয়ে ঘরে ঘরে লিখুন
@@ -5906,23 +6154,16 @@
                                     <td id="resRowRank_${idx}" style="font-weight:700; color:var(--brand);">${ev.meritRank ? bnNum(ev.meritRank) + (ev.isScience ? ' (বিজ্ঞান)' : '') : '—'}</td>
                                     <td id="resRowStatus_${idx}" class="${statusClass}" style="white-space:nowrap;">${esc(ev.statusBn)}</td>
                                     <td style="white-space:nowrap;">
-                                        <div style="display:inline-flex; align-items:center; gap:5px;">
-                                            ${ev.failCount > 0 && !ev.allAbsent ? `
-                                                <button type="button" class="btn btn-sm ${ev.isPromoted ? 'btn-amber' : 'btn-outline'}" onclick="toggleRowPromote(${idx})">
-                                                    ${ev.isPromoted ? 'প্রমোট বাতিল' : 'প্রমোট'}
-                                                </button>
-                                            ` : ''}
-                                            <button type="button" class="btn btn-outline btn-sm" onclick="openInDocStudio('results', ${idx}, 'marksheet')">মার্কশিট</button>
-                                            <details class="row-doc-menu">
-                                                <summary class="btn btn-outline btn-sm">ডকুমেন্ট ▾</summary>
-                                                <div class="studio-menu-list">
-                                                    <button type="button" class="studio-menu-item" onclick="openInDocStudio('results', ${idx}, 'idcard')">আইডি কার্ড</button>
-                                                    <button type="button" class="studio-menu-item" onclick="openInDocStudio('results', ${idx}, 'attestation')">প্রত্যায়ন পত্র</button>
-                                                    <button type="button" class="studio-menu-item" onclick="openInDocStudio('results', ${idx}, 'testimonial')">প্রশংসা পত্র</button>
-                                                </div>
-                                            </details>
-                                            <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteResultRow(${idx})" title="মুছুন"><i class="fas fa-trash" aria-hidden="true"></i></button>
-                                        </div>
+                                        ${ev.failCount > 0 && !ev.allAbsent ? `
+                                            <button type="button" class="btn btn-sm ${ev.isPromoted ? 'btn-amber' : 'btn-outline'}" onclick="toggleRowPromote(${idx})">
+                                                ${ev.isPromoted ? 'প্রমোট বাতিল' : 'প্রমোট দিন'}
+                                            </button>
+                                        ` : ''}
+                                        <button type="button" class="btn btn-outline btn-sm" onclick="openInDocStudio('results', ${idx}, 'marksheet')">মার্কশিট</button>
+                                        <button type="button" class="btn btn-outline btn-sm" onclick="openInDocStudio('results', ${idx}, 'idcard')">আইডি</button>
+                                        <button type="button" class="btn btn-outline btn-sm" onclick="openInDocStudio('results', ${idx}, 'attestation')">প্রত্যায়ন</button>
+                                        <button type="button" class="btn btn-outline btn-sm" onclick="openInDocStudio('results', ${idx}, 'testimonial')">প্রশংসা</button>
+                                        <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteResultRow(${idx})" title="মুছুন"><i class="fas fa-trash" aria-hidden="true"></i></button>
                                     </td>
                                 </tr>
                             `;
@@ -5931,6 +6172,7 @@
                 </table>
             </div>
         `;
+        populateCurriculumSubSelectElement('editorNewSubName', 'editorNewSubFm', 'editorNewSubOpt', exam);
     }
 
     function renderResultsSection() {
@@ -6322,12 +6564,19 @@
 
     function normalizeClassClient(v) {
         const raw = String(v ?? '').trim();
-        if (raw && state.classMap && Object.prototype.hasOwnProperty.call(state.classMap, raw)) {
+        if (!raw) return '';
+        if (state.classMap && Object.prototype.hasOwnProperty.call(state.classMap, raw)) {
             return raw;
         }
         const cleaned = raw.replace(/শ্রেণি|শ্রেণী|class/gi, '').replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
         if (!cleaned) return '';
         const low = enNum(cleaned).toLowerCase();
+        for (const [cid, info] of Object.entries(state.classMap || {})) {
+            const nm = String(info?.name || '').replace(/শ্রেণি|শ্রেণী|class/gi, '').replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
+            if (enNum(cid).toLowerCase() === low || enNum(nm).toLowerCase() === low || String(info?.name || '').trim().toLowerCase() === raw.toLowerCase()) {
+                return cid;
+            }
+        }
         for (const entry of CLIENT_CLASS_ALIASES) {
             if (entry.aliases.some((a) => enNum(a).toLowerCase() === low || cleaned.toLowerCase() === a.toLowerCase())) {
                 return entry.key;
@@ -6591,28 +6840,16 @@
         if (!clsSelect) return;
         const prev = clsSelect.value;
         const countByCls = new Map();
-        const extraClsLabels = new Map();
         unifiedPoolCache.forEach((u) => {
             if (!u.clsKey) return;
             countByCls.set(u.clsKey, (countByCls.get(u.clsKey) || 0) + 1);
-            if (!extraClsLabels.has(u.clsKey)) {
-                extraClsLabels.set(u.clsKey, u.cls || u.clsKey);
-            }
         });
 
         const options = [];
-        const seenKeys = new Set();
         Object.entries(state.classMap || {}).forEach(([k, info]) => {
-            seenKeys.add(k);
             const lbl = formatClassLabelClient(info.name, k);
             const cnt = countByCls.get(k) || 0;
             options.push({ key: k, text: cnt > 0 ? `${lbl} (${bnNum(cnt)} জন)` : lbl });
-        });
-        extraClsLabels.forEach((lbl, k) => {
-            if (!seenKeys.has(k)) {
-                const cnt = countByCls.get(k) || 0;
-                options.push({ key: k, text: cnt > 0 ? `${lbl} (${bnNum(cnt)} জন)` : lbl });
-            }
         });
 
         clsSelect.innerHTML = '<option value="">-- সকল শ্রেণি (' + bnNum(unifiedPoolCache.length) + ' জন) --</option>' +
@@ -6668,21 +6905,6 @@
 
     let currentStudioRecord = null;
 
-    function populateDocClassFormSelect(selectedCls) {
-        const sel = document.getElementById('fClass');
-        if (!sel) return;
-        const target = String(selectedCls !== undefined ? selectedCls : (sel.value || '')).trim();
-        const clsNames = Object.values(state.classMap || {}).map((info) => String(info?.name || '').trim()).filter(Boolean);
-        const hasMatch = !target || clsNames.includes(target);
-        const opts = [
-            ...(hasMatch ? [] : [`<option value="${esc(target)}">${esc(target)}</option>`]),
-            ...clsNames.map((cn) => `<option value="${esc(cn)}">${esc(cn)}</option>`),
-        ];
-        if (!opts.length) opts.push('<option value="">-- শ্রেণি নেই --</option>');
-        sel.innerHTML = opts.join('');
-        if (target) sel.value = target;
-    }
-
     function loadSelectedRecordIntoForm() {
         const selectedKey = document.getElementById('docRecordSelect').value;
         const rec = unifiedPoolCache.find((u) => u.key === selectedKey) || null;
@@ -6691,7 +6913,6 @@
 
         if (!rec) {
             if (noteEl) noteEl.textContent = '';
-            populateDocClassFormSelect();
             renderA4Document();
             return;
         }
@@ -6700,7 +6921,7 @@
         document.getElementById('fRoll').value = rec.roll || '';
         document.getElementById('fFather').value = rec.father || '';
         document.getElementById('fMother').value = rec.mother || '';
-        populateDocClassFormSelect(rec.cls || '');
+        document.getElementById('fClass').value = rec.cls || '';
         document.getElementById('fSession').value = rec.session || '২০২৫-২০২৬';
         document.getElementById('fDob').value = rec.dob || '';
         document.getElementById('fReg').value = rec.reg || rec.id || '';
@@ -7182,7 +7403,7 @@
         const fRoll = document.getElementById('fRoll').value || '০১';
         const fFather = document.getElementById('fFather').value || 'মোঃ আব্দুর রহমান';
         const fMother = document.getElementById('fMother').value || 'মোছাঃ আমেনা বেগম';
-        const fClass = document.getElementById('fClass').value || (Object.values(state.classMap || {})[0]?.name || '');
+        const fClass = document.getElementById('fClass').value || 'ষষ্ঠ';
         const fSession = document.getElementById('fSession').value || '২০২৫-২০২৬';
         const fDob = document.getElementById('fDob').value || '২০১০-০৫-১২';
         const fReg = document.getElementById('fReg').value || '—';
@@ -7466,7 +7687,6 @@
     }
 
     function renderAll() {
-        populateDocClassFormSelect();
         renderStudentsSection();
         renderResultsSection();
         renderDocumentsSection();
@@ -7495,36 +7715,422 @@
         }
     }
 
-    window.addEventListener('nadufm:sync-status', function (ev) {
+    window.addEventListener('nadufm:sync-status', async function (ev) {
         if (ev && ev.detail && ev.detail.type === 'BOOTSTRAP_REFRESHED') {
+            if (window.NadufmOffline) {
+                const snap = await window.NadufmOffline.getSnapshot('bootstrap');
+                if (snap) {
+                    if (snap.classMap) state.classMap = snap.classMap;
+                    if (Array.isArray(snap.academicClasses)) state.academicClasses = snap.academicClasses;
+                    if (Array.isArray(snap.academicSubjects)) state.academicSubjects = snap.academicSubjects;
+                    if (Array.isArray(snap.academicYears)) state.academicYears = snap.academicYears;
+                    renderAll();
+                }
+            }
             hydrateOfflineExcelState();
         }
     });
 
-    document.addEventListener('toggle', (ev) => {
-        const d = ev.target;
-        if (!d || !d.matches || !d.matches('details.row-doc-menu') || !d.open) return;
-        const menu = d.querySelector('.studio-menu-list');
-        const sum = d.querySelector('summary');
-        if (!menu || !sum) return;
-        const r = sum.getBoundingClientRect();
-        menu.style.position = 'fixed';
-        menu.style.zIndex = '120';
-        menu.style.right = 'auto';
-        menu.style.left = Math.max(8, Math.min(window.innerWidth - 170, r.right - 155)) + 'px';
-        const openUp = r.bottom + 130 > window.innerHeight && r.top > 135;
-        menu.style.top = openUp ? Math.max(8, r.top - menu.offsetHeight - 4) + 'px' : (r.bottom + 4) + 'px';
-    }, true);
+    hydrateOfflineExcelState();
 
-    document.addEventListener('click', (ev) => {
-        document.querySelectorAll('details.studio-action-menu[open], details.row-doc-menu[open]').forEach((d) => {
-            if (!d.contains(ev.target) || ev.target.closest('.studio-menu-item')) {
-                d.removeAttribute('open');
+    // ============ CLASS PROMOTION MODAL LOGIC ============
+    const promoModalState = {
+        candidates: [],
+        sourceType: '',
+        sourceExamId: '',
+        sourceClassId: '',
+        sourceClassName: '',
+        sourceExamName: '',
+        sourceYear: '',
+    };
+
+    function getOrderedActiveClassesClient() {
+        const active = Array.isArray(state.academicClasses)
+            ? state.academicClasses.filter((c) => c && c.active !== false)
+            : [];
+        if (active.length) return active;
+        return Object.entries(state.classMap || {}).map(([id, info]) => ({ id, name: info?.name || id }));
+    }
+
+    function pickNextActiveClassId(sourceClassId) {
+        const classes = getOrderedActiveClassesClient();
+        if (!classes.length) return '';
+        const idx = classes.findIndex((c) => String(c.id) === String(sourceClassId));
+        if (idx >= 0 && idx + 1 < classes.length) return String(classes[idx + 1].id);
+        return String(classes[Math.max(0, idx)].id);
+    }
+
+    function openPromotionModal(originTab = 'results') {
+        const srcSelect = document.getElementById('promoSourceSelect');
+        const tgtSelect = document.getElementById('promoTargetClassSelect');
+        if (!srcSelect || !tgtSelect) return;
+
+        const classes = getOrderedActiveClassesClient();
+        tgtSelect.innerHTML = classes.map((c) => `<option value="${esc(c.id)}">${esc(formatClassLabelClient(c.name, c.id))}</option>`).join('');
+
+        const examsWithRows = Object.values(state.results?.exams || {})
+            .filter((ex) => ex && Array.isArray(ex.rows) && ex.rows.length > 0)
+            .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+
+        const studentClassBuckets = new Map();
+        (state.students?.rows || []).forEach((sr) => {
+            const rawCls = getRowClassValue('students', sr);
+            const cKey = normalizeClassKeyClient(rawCls);
+            if (!cKey && !rawCls) return;
+            const key = cKey || rawCls;
+            if (!studentClassBuckets.has(key)) {
+                studentClassBuckets.set(key, {
+                    key,
+                    label: state.classMap?.[key]?.name || rawCls || key,
+                    count: 0,
+                });
+            }
+            studentClassBuckets.get(key).count++;
+        });
+
+        const optionGroups = [];
+        if (examsWithRows.length) {
+            optionGroups.push(
+                `<optgroup label="সংরক্ষিত রেজাল্ট শিট (মেধাক্রম ও পাস-ফেল অনুযায়ী)">${examsWithRows.map((ex) => {
+                    const clsLbl = formatClassLabelClient(ex.className, ex.classId);
+                    return `<option value="exam:${esc(ex.id)}">${esc(clsLbl)} — ${esc(ex.examName || 'বার্ষিক পরীক্ষা')} (${esc(ex.year || '২০২৬')}) [${bnNum(ex.rows.length)} জন]</option>`;
+                }).join('')}</optgroup>`
+            );
+        }
+        if (studentClassBuckets.size > 0) {
+            optionGroups.push(
+                `<optgroup label="বর্তমান শিক্ষার্থী তালিকা (১ম ট্যাব)">${Array.from(studentClassBuckets.values()).map((b) => `<option value="class:${esc(b.key)}">${esc(formatClassLabelClient(b.label, b.key))} (শিক্ষার্থী তালিকা — ${bnNum(b.count)} জন)</option>`).join('')}</optgroup>`
+            );
+        }
+
+        if (!optionGroups.length) {
+            showToast('প্রমোশনের জন্য প্রথমে ১ম ট্যাবে শিক্ষার্থী অথবা ২য় ট্যাবে রেজাল্ট শিট যুক্ত করুন।', true);
+            return;
+        }
+
+        srcSelect.innerHTML = optionGroups.join('');
+
+        let defaultVal = '';
+        if (originTab === 'students') {
+            const stuFilter = activeClassFilter.students;
+            if (stuFilter && stuFilter !== 'all') {
+                const cKey = normalizeClassKeyClient(stuFilter) || stuFilter;
+                if (studentClassBuckets.has(cKey)) defaultVal = `class:${cKey}`;
+            }
+            if (!defaultVal && studentClassBuckets.size > 0) {
+                const firstBucket = Array.from(studentClassBuckets.values())[0];
+                defaultVal = `class:${firstBucket.key}`;
+            }
+        } else {
+            const activeEx = getActiveExam();
+            if (activeEx && Array.isArray(activeEx.rows) && activeEx.rows.length > 0) {
+                defaultVal = `exam:${activeEx.id}`;
+            } else if (examsWithRows.length > 0) {
+                defaultVal = `exam:${examsWithRows[0].id}`;
+            }
+        }
+        if (defaultVal) srcSelect.value = defaultVal;
+
+        onPromotionSourceChange();
+        document.getElementById('promotionModal')?.classList.add('is-open');
+    }
+
+    function closePromotionModal() {
+        document.getElementById('promotionModal')?.classList.remove('is-open');
+    }
+
+    function onPromotionSourceChange() {
+        const srcVal = String(document.getElementById('promoSourceSelect')?.value || '');
+        const tgtSelect = document.getElementById('promoTargetClassSelect');
+        const yearInput = document.getElementById('promoTargetYearInput');
+
+        promoModalState.candidates = [];
+        promoModalState.sourceType = '';
+        promoModalState.sourceExamId = '';
+        promoModalState.sourceClassId = '';
+        promoModalState.sourceClassName = '';
+        promoModalState.sourceExamName = '';
+        promoModalState.sourceYear = '';
+
+        if (srcVal.startsWith('exam:')) {
+            const examId = srcVal.slice(5);
+            const exam = state.results?.exams?.[examId];
+            if (!exam) return;
+            const computed = recomputeExamClient(exam);
+            const srcCid = normalizeClassKeyClient(exam.classId || exam.className);
+            promoModalState.sourceType = 'exam';
+            promoModalState.sourceExamId = exam.id;
+            promoModalState.sourceClassId = srcCid;
+            promoModalState.sourceClassName = exam.className || state.classMap?.[srcCid]?.name || srcCid;
+            promoModalState.sourceExamName = exam.examName || 'বার্ষিক পরীক্ষা';
+            promoModalState.sourceYear = exam.year || '২০২৬';
+
+            const statusOrder = { Passed: 0, Promoted: 1, Failed: 2, Absent: 3 };
+            const sortedEv = computed.evaluatedRows.slice().sort((a, b) => {
+                const oa = statusOrder[a.status] ?? 9;
+                const ob = statusOrder[b.status] ?? 9;
+                if (oa !== ob) return oa - ob;
+                const ma = a.meritRank ?? 999999;
+                const mb = b.meritRank ?? 999999;
+                if (ma !== mb) return ma - mb;
+                const ra = parseInt(enNum(String(a.roll || '999999')), 10) || 999999;
+                const rb = parseInt(enNum(String(b.roll || '999999')), 10) || 999999;
+                return ra - rb;
+            });
+
+            promoModalState.candidates = sortedEv.map((ev) => ({
+                sourceRowId: '',
+                admId: '',
+                studentId: ev.studentId || '',
+                oldRoll: ev.roll || '',
+                newRoll: ev.roll || '',
+                name: ev.name || '',
+                father: ev.father || '',
+                group: ev.groupLabel && ev.groupLabel !== 'সাধারণ' ? ev.groupLabel : '',
+                gpa: ev.gpa ? ev.gpa.toFixed(2) : '',
+                meritRank: ev.meritRank,
+                status: ev.status,
+                statusBn: ev.statusBn,
+                promote: ev.status === 'Passed' || ev.status === 'Promoted',
+            }));
+
+            applyAutoPromoRolls('merit', false);
+
+            const nextCid = pickNextActiveClassId(srcCid);
+            if (tgtSelect && nextCid) tgtSelect.value = nextCid;
+            const srcYrNum = parseInt(enNum(String(exam.year || '2025')), 10);
+            if (yearInput) {
+                const nextYr = (!Number.isNaN(srcYrNum) && srcYrNum >= 2000 && srcYrNum < 2099)
+                    ? String(srcYrNum + 1)
+                    : String(new Date().getFullYear());
+                yearInput.value = bnNum(nextYr);
+            }
+        } else if (srcVal.startsWith('class:')) {
+            const clsKey = srcVal.slice(6);
+            const stSheet = state.students || {};
+            const stMap = stSheet.mapping || {};
+            const rollK = stMap.roll || stSheet.columns?.find((c) => /রোল|roll/i.test(c.label + ' ' + c.key))?.key || 'roll';
+            const nameK = stMap.name_bn || stMap.name_en || stSheet.columns?.find((c) => /নাম|name/i.test(c.label + ' ' + c.key))?.key || 'name_bn';
+            const fatherK = stMap.father_bn || stSheet.columns?.find((c) => /পিতা|father/i.test(c.label + ' ' + c.key))?.key || 'father_bn';
+            const idK = stMap.id || stSheet.columns?.find((c) => /আইডি|\bid\b/i.test(c.label + ' ' + c.key))?.key || 'id';
+            const groupK = stMap.group || stSheet.columns?.find((c) => /বিভাগ|গ্রুপ|group/i.test(c.label + ' ' + c.key))?.key || '';
+            const sessionK = stMap.session || stSheet.columns?.find((c) => /শিক্ষাবর্ষ|সেশন|session/i.test(c.label + ' ' + c.key))?.key || 'session';
+
+            const matchingRows = (stSheet.rows || [])
+                .filter((sr) => (normalizeClassKeyClient(getRowClassValue('students', sr)) || getRowClassValue('students', sr)) === clsKey)
+                .slice()
+                .sort((a, b) => {
+                    const ra = parseInt(enNum(String(a[rollK] || '999999')), 10) || 999999;
+                    const rb = parseInt(enNum(String(b[rollK] || '999999')), 10) || 999999;
+                    return ra - rb;
+                });
+
+            promoModalState.sourceType = 'class';
+            promoModalState.sourceClassId = clsKey;
+            promoModalState.sourceClassName = state.classMap?.[clsKey]?.name || clsKey;
+            promoModalState.sourceYear = matchingRows[0]?.[sessionK] || '২০২৫';
+
+            promoModalState.candidates = matchingRows.map((sr, i) => {
+                const oldR = String(sr[rollK] || String(i + 1)).trim();
+                return {
+                    sourceRowId: sr._uid || sr._id || '',
+                    admId: sr._admId || '',
+                    studentId: String(sr[idK] || '').trim(),
+                    reg_no: String(sr[stMap.reg_no || 'reg_no'] || '').trim(),
+                    oldRoll: oldR,
+                    newRoll: oldR,
+                    name: String(sr[nameK] || '').trim(),
+                    father: String(sr[fatherK] || '').trim(),
+                    group: groupK ? String(sr[groupK] || '').trim() : '',
+                    gpa: '',
+                    meritRank: null,
+                    status: 'List',
+                    statusBn: 'শিক্ষার্থী তালিকা',
+                    promote: true,
+                };
+            });
+
+            const nextCid = pickNextActiveClassId(clsKey);
+            if (tgtSelect && nextCid) tgtSelect.value = nextCid;
+            if (yearInput) {
+                const yrs = enNum(String(promoModalState.sourceYear || '')).match(/(?:19|20)\d{2}/g);
+                const latestYr = yrs && yrs.length ? parseInt(yrs[yrs.length - 1], 10) : new Date().getFullYear();
+                const suggestedYr = (latestYr < new Date().getFullYear()) ? new Date().getFullYear() : latestYr + 1;
+                yearInput.value = bnNum(String(suggestedYr));
+            }
+        }
+
+        renderPromotionCandidates();
+    }
+
+    function applyAutoPromoRolls(mode = 'merit', shouldRender = true) {
+        let nextRoll = 1;
+        promoModalState.candidates.forEach((c) => {
+            if (!c.promote) return;
+            if (mode === 'keep') {
+                c.newRoll = c.oldRoll || String(nextRoll++);
+            } else {
+                c.newRoll = String(nextRoll++);
             }
         });
-    });
+        if (shouldRender) renderPromotionCandidates();
+    }
 
-    hydrateOfflineExcelState();
+    function setPromotionCheckAll(mode = 'all') {
+        promoModalState.candidates.forEach((c) => {
+            if (mode === 'all') c.promote = true;
+            else if (mode === 'none') c.promote = false;
+            else if (mode === 'passed') c.promote = (c.status === 'Passed' || c.status === 'Promoted' || c.status === 'List');
+        });
+        renderPromotionCandidates();
+    }
+
+    function togglePromoCandidate(idx, checked) {
+        const item = promoModalState.candidates[idx];
+        if (!item) return;
+        item.promote = Boolean(checked);
+        renderPromotionCandidates();
+    }
+
+    function updatePromoCandidateRoll(idx, val) {
+        const item = promoModalState.candidates[idx];
+        if (!item) return;
+        item.newRoll = String(val ?? '').trim();
+    }
+
+    function renderPromotionCandidates() {
+        const body = document.getElementById('promoCandidatesBody');
+        const statsEl = document.getElementById('promoSummaryStats');
+        const submitBtn = document.getElementById('promoSubmitBtn');
+        if (!body) return;
+
+        const list = promoModalState.candidates;
+        const selectedCount = list.filter((c) => c.promote).length;
+        const stayCount = list.length - selectedCount;
+
+        if (statsEl) {
+            statsEl.textContent = `মোট: ${bnNum(list.length)} জন · প্রমোশন পাবে: ${bnNum(selectedCount)} জন · পুরনো শ্রেণিতে থাকবে: ${bnNum(stayCount)} জন`;
+        }
+        if (submitBtn) {
+            submitBtn.disabled = selectedCount === 0;
+            submitBtn.innerHTML = `<i class="fas fa-check-circle" aria-hidden="true"></i> নির্বাচিত (${bnNum(selectedCount)} জন) শিক্ষার্থীকে প্রমোশন দিন`;
+        }
+
+        if (!list.length) {
+            body.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px; color:var(--muted);">এই উৎসে কোনো শিক্ষার্থী পাওয়া যায়নি।</td></tr>';
+            return;
+        }
+
+        body.innerHTML = list.map((c, idx) => {
+            const badgeCls = c.status === 'Passed'
+                ? 'promo-badge-pass'
+                : c.status === 'Promoted'
+                    ? 'promo-badge-promo'
+                    : c.status === 'List'
+                        ? 'promo-badge-list'
+                        : 'promo-badge-fail';
+            const resText = c.status === 'List'
+                ? 'সক্রিয় তালিকা'
+                : `${c.statusBn || c.status}${c.gpa ? ` · GPA ${bnNum(c.gpa)}` : ''}${c.meritRank ? ` · স্থান ${bnNum(c.meritRank)}` : ''}`;
+
+            return `
+                <tr class="${c.promote ? '' : 'is-skipped'}">
+                    <td>
+                        <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                            <input type="checkbox" ${c.promote ? 'checked' : ''} onchange="togglePromoCandidate(${idx}, this.checked)">
+                            <span style="font-size:0.78rem; color:${c.promote ? '#15803d' : '#64748b'}; font-weight:700;">${c.promote ? 'হ্যাঁ' : 'না'}</span>
+                        </label>
+                    </td>
+                    <td><strong>${esc(bnNum(c.oldRoll || '—'))}</strong></td>
+                    <td>
+                        <div style="font-weight:700; color:var(--text);">${esc(c.name || 'নাম নেই')}${c.group ? ` <span style="font-size:0.75rem; color:#0369a1;">(${esc(c.group)})</span>` : ''}</div>
+                        <div style="font-size:0.77rem; color:var(--muted);">${c.father ? `পিতা: ${esc(c.father)}` : ''}${c.studentId ? ` · আইডি: ${esc(c.studentId)}` : ''}</div>
+                    </td>
+                    <td><span class="promo-badge ${badgeCls}">${esc(resText)}</span></td>
+                    <td>
+                        <input type="text" class="promo-roll-input" value="${esc(c.newRoll)}" ${c.promote ? '' : 'disabled'} placeholder="নতুন রোল" oninput="updatePromoCandidateRoll(${idx}, this.value)">
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    async function submitStudentPromotion() {
+        const submitBtn = document.getElementById('promoSubmitBtn');
+        const targetClassId = String(document.getElementById('promoTargetClassSelect')?.value || '').trim();
+        const targetSessionYear = String(document.getElementById('promoTargetYearInput')?.value || '').trim();
+        const syncToTargetExam = Boolean(document.getElementById('promoSyncExamCheck')?.checked);
+        const targetExamName = String(document.getElementById('promoTargetExamName')?.value || 'অর্ধ-বার্ষিক পরীক্ষা').trim();
+
+        const selected = promoModalState.candidates.filter((c) => c.promote);
+        if (!selected.length) {
+            showToast('প্রমোশনের জন্য অন্তত ১ জন শিক্ষার্থী নির্বাচন করুন।', true);
+            return;
+        }
+        if (!targetClassId) {
+            showToast('পরবর্তী শ্রেণি নির্বাচন করুন।', true);
+            return;
+        }
+        if (!targetSessionYear) {
+            showToast('নতুন শিক্ষাবর্ষ লিখুন।', true);
+            return;
+        }
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> প্রমোশন সংরক্ষণ হচ্ছে...';
+        }
+
+        try {
+            // Save any pending Tab 1 edits first so server promotion acts on the latest roster
+            if (document.getElementById('studentsDirtyNote')?.classList.contains('show')) {
+                await saveStudentsSheet();
+            }
+
+            const res = await fetch('/api/excel/promote-students', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'same-origin',
+                body: JSON.stringify({
+                    sourceExamId: promoModalState.sourceExamId,
+                    sourceClassId: promoModalState.sourceClassId,
+                    sourceClassName: promoModalState.sourceClassName,
+                    sourceExamName: promoModalState.sourceExamName,
+                    sourceYear: promoModalState.sourceYear,
+                    targetClassId,
+                    targetSessionYear,
+                    syncToTargetExam,
+                    targetExamName,
+                    candidates: promoModalState.candidates,
+                }),
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'প্রমোশন ব্যর্থ হয়েছে।');
+
+            if (data.targetClassId) {
+                selectedAdminClassId = data.targetClassId;
+                activeClassFilter.students = data.targetClassName || 'all';
+            }
+            if (data.targetSessionLabel) {
+                selectedAdminYear = data.targetSessionLabel;
+            }
+            if (data.targetExamId) {
+                selectedAdminExamName = targetExamName;
+            }
+            if (data.state) {
+                applyState(data.state);
+            }
+            closePromotionModal();
+            showToast(data.message || 'প্রমোশন সফলভাবে সম্পন্ন হয়েছে।');
+        } catch (err) {
+            showToast(err.message || 'প্রমোশন ব্যর্থ হয়েছে।', true);
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                renderPromotionCandidates();
+            }
+        }
+    }
 </script>
 <script src="/pwa.js" defer></script>
 </body>
